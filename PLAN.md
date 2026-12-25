@@ -11,7 +11,7 @@ Purdue Japan Student Association Run Club. Used mostly on phones at runs.
 ## Stack (Vercel + Neon)
 - **Next.js on Vercel** (free Hobby tier): pages plus API routes in one project.
 - **Neon Postgres** (free tier): members, runs, check-ins.
-- **Google sign-in for everyone** through Better Auth. No passwords. Officers are members with `role = 'officer'`.
+- **Email + password sign-in** through Better Auth. Officers create one-time reset links from the members list and show them in person as a QR. Emails are not verified until the club has a domain to send email from. Officers are members with `role = 'officer'`.
 - **Club calendar**: events live in Neon. Officers add and delete them in Officer tools; everyone else only sees them.
 
 ## Pages
@@ -19,17 +19,17 @@ Purdue Japan Student Association Run Club. Used mostly on phones at runs.
 |---|---|---|
 | Homepage | no | Mascot hero, next run (from the calendar), Join button, Instagram link |
 | Calendar | no | Upcoming events as tile cards, latest first |
-| Member card | yes | Digital ID: name, Google photo, status, stamp collection, club mileage, check-in QR (details below) |
+| Member card | yes | Digital ID: name, status, stamp collection, club mileage, check-in QR (details below) |
 | Stretches | no | Rebuilt SAM routines as mobile web pages (details below) |
 | Invite QR | no | Big QR pointing to `/join` (the sign-up page), for officers to show at runs and tabling |
-| Join / sign-in | no | Google button |
+| Join / sign-in | no | Create an account (name, email, password) or sign in |
 | About JSA | no | Who we are, officers, socials |
 | Officer: scanner | officer | In-app camera QR scanner for check-ins (details below) |
 | Officer: check-in | officer | Confirm screen for one scanned member (also opens from the phone camera app) |
-| Officer: members | officer | Search members, set active/alumni and officer role |
+| Officer: members | officer | Search members, set active/alumni and officer role, create password reset links |
 
 ## Member card
-- Name, Google photo, membership status (active/alumni, semester, dues paid).
+- Name, membership status (active/alumni, semester, dues paid).
 - **Stamp collection (badges)**: every club run attended adds a stamp to an ever-growing collection grid. No card size, no filling up, no resets. Each run can have its own stamp art; otherwise it uses the default Shiba stamp.
 - **Club mileage**: the total of `distance_mi` across every run the member checked in to. One SQL sum, no stored total.
 - **Check-in QR**: encodes `https://<site>/checkin/<member's random token>`.
@@ -41,7 +41,7 @@ Purdue Japan Student Association Run Club. Used mostly on phones at runs.
 3. The officer scans it on the **officer scanner page** (`/officer/scan`), which opens the camera in the browser. It stays open for back-to-back scans and shows a toast after each one.
    - The browser library (e.g. `qr-scanner`) is needed because iOS Safari has no built-in `BarcodeDetector`. The camera needs HTTPS, which Vercel provides.
    - Fallback: the phone's built-in camera app also works, because the QR is a `/checkin/<token>` URL that opens the same confirm screen.
-4. The confirm screen shows the member's name and photo (so a screenshot of someone else's QR gets caught) with a "Stamp" button. It records one check-in for today's run.
+4. The confirm screen shows the member's name (so the officer can ask who they are) with a "Stamp" button. It records one check-in for today's run.
    - Officer-only: anyone else gets nothing.
    - A unique `(member, run)` pair blocks double stamps.
    - Alumni can check in like active members.
@@ -56,7 +56,7 @@ Purdue Japan Student Association Run Club. Used mostly on phones at runs.
 - Content lives in one data file (`stretches.ts`: phase, day, list of `{name, reps, image, alt, cue}`; alt text and cues come from `stretches/DRAWINGS.md`) and one page renders it.
 
 ## Data model (Neon)
-- Tables are in `db/schema.sql`, with camelCase column names. Better Auth's are `users`, `account`, `session` and `verification`.
+- Tables are in `db/schema.sql`, with camelCase column names. Better Auth's are `users`, `account`, `session`, `verification` and `rateLimit`.
 - `users` extra columns: `role` (member | officer), `status` (active | alumni), `dues_paid_semester`, `checkin_token` (random, unique).
 - `runs`: `id`, `date`, `title`, `distance_mi` (nullable until logged), `stamp_image_url` (nullable), `created_by`
 - `events`: `id`, `starts_at` (Purdue wall-clock time, no zone), `title`, `place`
@@ -67,7 +67,7 @@ Purdue Japan Student Association Run Club. Used mostly on phones at runs.
 
 ## Build order
 1. Static pages: Homepage, Calendar, About, Stretches, Invite QR. Deploy to Vercel. Start the stretch drawings now, since they block launch.
-2. Google sign-in.
+2. Email + password sign-in.
 3. Member card with the stamp collection and club mileage, plus the officer scanner, check-in confirm, run mileage editing and members page.
 
 ## Out of scope (for now)

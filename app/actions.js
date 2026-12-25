@@ -1,14 +1,16 @@
 "use server";
 import { revalidatePath } from "next/cache";
-import { addEvent, deleteEvent, finishRun, getUserByToken, setRunDistance, stamp, startRun, updateUser } from "@/lib/store";
+import { addEvent, deleteEvent, finishRun, getUser, getUserByToken, setRunDistance, stamp, startRun, updateUser } from "@/lib/store";
+import { createResetToken } from "@/lib/auth";
 import { requireOfficer } from "@/lib/session";
+import { qrDataUrl, siteUrl } from "@/lib/site";
 
 // Actions can be called directly without loading a page, so each one checks for an officer itself.
 
 export async function lookupMember(token) {
   await requireOfficer();
   const user = await getUserByToken(token);
-  return user ? { name: user.name, status: user.status, photoUrl: user.image } : null;
+  return user ? { name: user.name, status: user.status } : null;
 }
 
 export async function stampMember(token) {
@@ -69,4 +71,12 @@ export async function updateMemberAction(formData) {
   if (userId === officer.id && role !== "officer") throw new Error("You can't remove your own officer role.");
   await updateUser(userId, { role, status });
   revalidatePath("/officer");
+}
+
+export async function createResetLink(userId) {
+  await requireOfficer();
+  const user = await getUser(userId);
+  if (!user) throw new Error(`Unknown member: ${userId}`);
+  const url = await siteUrl(`/reset/${await createResetToken(user.id)}`);
+  return { url, qr: await qrDataUrl(url) };
 }

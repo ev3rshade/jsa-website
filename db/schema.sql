@@ -1,9 +1,9 @@
--- Run once in Neon's SQL editor. The first four tables are Better Auth's (camelCase names are what it expects).
+-- Run once in Neon's SQL editor. The first five tables are Better Auth's (camelCase names are what it expects).
 begin;
 
 create table "users" (
   "id" text primary key,
-  "name" text not null,
+  "name" text not null check (length(trim("name")) between 1 and 80),
   "email" text not null unique,
   "emailVerified" boolean not null,
   "image" text,
@@ -54,6 +54,13 @@ create table "verification" (
   "updatedAt" timestamptz not null default now()
 );
 create index "verification_identifier_idx" on "verification" ("identifier");
+
+create table "rateLimit" (
+  "id" text primary key,
+  "key" text not null unique,
+  "count" integer not null,
+  "lastRequest" bigint not null
+);
 
 -- Dates are Purdue wall-clock text (YYYY-MM-DD, YYYY-MM-DDTHH:MM), so no driver or server time zone can shift them.
 create table "runs" (

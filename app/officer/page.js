@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { formatEventTime } from "@/lib/site";
 import { getTodaysRun, listRuns, listUpcomingEvents, listUsers, today } from "@/lib/store";
+import { ResetLink } from "./reset-link";
 import { requireOfficer } from "@/lib/session";
 import { addEventAction, deleteEventAction, finishRunAction, setDistanceAction, startRunAction, updateMemberAction } from "@/app/actions";
 
@@ -107,6 +108,7 @@ export default async function Officer({ searchParams }) {
                     )}
                     <button className="button outline">Save</button>
                   </form>
+                  <ResetLink userId={user.id} name={user.name} />
                 </td>
               </tr>
             ))}

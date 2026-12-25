@@ -13,7 +13,7 @@ export default async function Card() {
     <div className="stack">
       <section className="card">
         <div className="who">
-          <div className="avatar"><img src={user.image ?? "/shiba.svg"} alt="" referrerPolicy="no-referrer" style={{ background: "var(--red)" }} /></div>
+          <div className="avatar"><img src="/shiba.svg" alt="" style={{ background: "var(--red)" }} /></div>
           <div>
             <h1>{user.name}</h1>
             <div>{user.status === "alumni" ? "Alumni" : "Active member"}</div>

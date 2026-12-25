@@ -9,7 +9,7 @@ const MESSAGES = {
   unknown: "Unknown member QR.",
 };
 
-// Shows who the QR belongs to so the officer can match the face before stamping.
+// Shows who the QR belongs to so the officer can check the name before stamping.
 export function ConfirmStamp({ token, onDone }) {
   const [member, setMember] = useState(undefined);
 
@@ -30,7 +30,7 @@ export function ConfirmStamp({ token, onDone }) {
   return (
     <div className="card stack">
       <div className="who">
-        <div className="avatar"><img src={member.photoUrl ?? "/shiba.svg"} alt="" referrerPolicy="no-referrer" style={{ background: "var(--red)" }} /></div>
+        <div className="avatar"><img src="/shiba.svg" alt="" style={{ background: "var(--red)" }} /></div>
         <div>
           <h2>{member.name}</h2>
           <div>{member.status === "alumni" ? "Alumni" : "Active member"}</div>

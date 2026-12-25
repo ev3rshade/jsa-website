@@ -1,17 +1,15 @@
 import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/session";
-import { GoogleButton } from "./google-button";
+import { JoinForm } from "./join-form";
 
-export default async function Join({ searchParams }) {
+export default async function Join() {
   if (await currentUser()) redirect("/card");
-  const { error } = await searchParams;
   return (
     <div className="stack">
       <h1>Join the club</h1>
-      <p>Sign in with Google to get your member card, or to get back to it.</p>
-      {error && <p className="panel" role="alert">Google sign-in didn't work. Please try again.</p>}
-      <GoogleButton />
-      <p><small>We keep your Google name, email and photo, plus the runs you check in to.</small></p>
+      <p>Create an account to get your member card, or sign in to get back to it.</p>
+      <JoinForm />
+      <p><small>We keep your name, email and the runs you check in to. Use your real name so officers can check you in.</small></p>
     </div>
   );
 }
