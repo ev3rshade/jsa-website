@@ -3,7 +3,6 @@ import { stampsFor, totalMiles } from "@/lib/store";
 import { requireUser } from "@/lib/session";
 import { qrDataUrl, siteUrl } from "@/lib/site";
 import { CardMenu } from "./card-menu";
-import { SignOut } from "./sign-out";
 import { StampsDialog } from "./stamps-dialog";
 
 export default async function Card() {
@@ -43,10 +42,7 @@ export default async function Card() {
           )}
         </StampsDialog>
       </section>
-      <div className="row">
-        {user.role === "officer" && <Link className="button outline" href="/officer">Officer tools</Link>}
-        <SignOut />
-      </div>
+      {user.role === "officer" && <Link className="button outline" href="/officer">Officer tools</Link>}
     </div>
   );
 }

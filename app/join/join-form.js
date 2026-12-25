@@ -2,8 +2,8 @@
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 
-export function JoinForm() {
-  const [isNew, setIsNew] = useState(true);
+export function JoinForm({ startNew }) {
+  const [isNew, setIsNew] = useState(startNew);
   const [error, setError] = useState(null);
   const [pending, setPending] = useState(false);
 
