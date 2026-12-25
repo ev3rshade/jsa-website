@@ -1,6 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
-import { addEvent, deleteEvent, finishRun, getUser, getUserByToken, setRunDistance, stamp, startRun, updateUser } from "@/lib/store";
+import { redirect } from "next/navigation";
+import { addEvent, deleteEvent, finishRun, getTodaysRun, getUser, getUserByToken, listUpcomingEvents, setRunDistance, stamp, startRun, today, updateUser } from "@/lib/store";
 import { createResetToken } from "@/lib/auth";
 import { requireOfficer } from "@/lib/session";
 import { qrDataUrl, siteUrl } from "@/lib/site";
@@ -24,14 +25,20 @@ export async function stampMember(token) {
 
 export async function startRunAction(formData) {
   await requireOfficer();
-  await startRun(formData.get("title").trim() || "Club run");
+  const eventId = Number(formData.get("eventId"));
+  const event = (await listUpcomingEvents()).find(({ id, startsAt }) => id === eventId && startsAt.startsWith(today()));
+  if (!event) throw new Error(`No event today with id ${formData.get("eventId")}`);
+  // Another officer may have started it since this page loaded; join that run instead of opening a second.
+  if (!(await getTodaysRun())) await startRun(event.title);
   revalidatePath("/officer");
+  revalidatePath("/calendar");
+  redirect("/officer/scan");
 }
 
 export async function finishRunAction(formData) {
   await requireOfficer();
   await finishRun(Number(formData.get("runId")));
-  revalidatePath("/officer");
+  revalidatePath("/calendar");
 }
 
 export async function setDistanceAction(formData) {
@@ -50,14 +57,12 @@ export async function addEventAction(formData) {
   const place = formData.get("place").trim();
   if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(startsAt) || Number.isNaN(Date.parse(startsAt)) || !title || !place) throw new Error(`Bad event: ${startsAt}/${title}/${place}`);
   await addEvent({ startsAt, title, place });
-  revalidatePath("/officer");
   revalidatePath("/calendar");
 }
 
 export async function deleteEventAction(formData) {
   await requireOfficer();
   await deleteEvent(Number(formData.get("eventId")));
-  revalidatePath("/officer");
   revalidatePath("/calendar");
 }
 

@@ -12,7 +12,7 @@ Purdue Japan Student Association Run Club. Used mostly on phones at runs.
 - **Next.js on Vercel** (free Hobby tier): pages plus API routes in one project.
 - **Neon Postgres** (free tier): members, runs, check-ins.
 - **Email + password sign-in** through Better Auth. Officers create one-time reset links from the members list and show them in person as a QR. Emails are not verified until the club has a domain to send email from. Officers are members with `role = 'officer'`.
-- **Club calendar**: events live in Neon. Officers add and delete them in Officer tools; everyone else only sees them.
+- **Club calendar**: events live in Neon. Officers add and delete them on the Calendar page; everyone else only sees them.
 
 ## Pages
 | Page | Login? | What it does |
@@ -35,7 +35,7 @@ Purdue Japan Student Association Run Club. Used mostly on phones at runs.
 - **Check-in QR**: encodes `https://<site>/checkin/<member's random token>`.
 
 ## Check-in flow (officer scans member)
-1. An officer taps "Start today's run" and enters a title. This creates a `runs` row. The distance is optional here.
+1. An officer taps "Start run" on today's calendar event. This creates a `runs` row with the event's title and opens the scanner. Starting the same event again that day reopens its run.
    - Mileage is logged by hand: the officer enters or fixes the run's `distance_mi` afterwards, and everyone checked in gets it automatically.
 2. The member opens their card and shows the QR.
 3. The officer scans it on the **officer scanner page** (`/officer/scan`), which opens the camera in the browser. It stays open for back-to-back scans and shows a toast after each one.

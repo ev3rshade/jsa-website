@@ -5,7 +5,7 @@ import { lookupMember, stampMember } from "@/app/actions";
 const MESSAGES = {
   stamped: "Stamped!",
   already: "Already stamped for today's run.",
-  "no-run": "No run started today. Start one in Officer tools.",
+  "no-run": "No run started today. Start one from today's event on the Calendar.",
   unknown: "Unknown member QR.",
 };
 

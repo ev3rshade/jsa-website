@@ -44,7 +44,7 @@ export function Scanner() {
       {error && <p className="panel">{error}</p>}
       <video ref={videoRef} hidden={Boolean(token)} />
       {token && <ConfirmStamp token={token} onDone={finish} />}
-      <Link className="button round" href="/officer" aria-label="Close scanner" title="Close scanner"><X size={28} aria-hidden="true" /></Link>
+      <Link className="button round" href="/calendar" aria-label="Close scanner" title="Close scanner"><X size={28} aria-hidden="true" /></Link>
     </div>
   );
 }

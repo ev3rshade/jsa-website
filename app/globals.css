@@ -16,6 +16,7 @@ img { max-width: 100%; }
 .panel { border: 2px solid var(--fg); border-radius: 12px; padding: 1rem; margin: 1rem 0; }
 
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.25rem; border: 2px solid var(--fg); border-radius: 999px; background: var(--fg); color: var(--bg); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+summary.button::-webkit-details-marker { display: none; }
 .button.outline { background: var(--bg); color: var(--fg); }
 .hero .button { background: var(--bg); color: var(--fg); border-color: var(--bg); }
 .button:disabled { opacity: 0.5; cursor: not-allowed; }
