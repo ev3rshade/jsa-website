@@ -1,7 +1,16 @@
 import Link from "next/link";
-import { INSTAGRAM_URL } from "@/lib/site";
+import { formatEventTime, INSTAGRAM_URL } from "@/lib/site";
+import { listUpcomingEvents } from "@/lib/store";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  // The landing page must still load when the database is down.
+  const events = await listUpcomingEvents().catch((error) => {
+    console.error(error);
+    return [];
+  });
+  const nextRun = events.at(-1); // listed latest first
   return (
     <>
       <section className="hero">
@@ -12,7 +21,15 @@ export default function Home() {
       </section>
       <section className="panel stack">
         <h2>Next run</h2>
-        <p>Times and meeting spots are on the club calendar.</p>
+        {nextRun ? (
+          <div className="card">
+            <time dateTime={nextRun.startsAt}>{formatEventTime(nextRun.startsAt)}</time>
+            <h3>{nextRun.title}</h3>
+            <div>{nextRun.place}</div>
+          </div>
+        ) : (
+          <p>Times and meeting spots are on the club calendar.</p>
+        )}
         <Link className="button" href="/calendar">See the calendar</Link>
       </section>
       <section className="panel stack">
