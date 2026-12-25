@@ -2,6 +2,7 @@ import Link from "next/link";
 import { stampsFor, totalMiles } from "@/lib/store";
 import { requireUser } from "@/lib/session";
 import { qrDataUrl, siteUrl } from "@/lib/site";
+import { CardMenu } from "./card-menu";
 import { SignOut } from "./sign-out";
 import { StampsDialog } from "./stamps-dialog";
 
@@ -20,6 +21,7 @@ export default async function Card() {
             <div>{user.status === "alumni" ? "Alumni" : "Active member"}</div>
             <div>{user.duesPaidSemester ? `Dues paid · ${user.duesPaidSemester}` : "Dues not paid"}</div>
           </div>
+          <CardMenu />
         </div>
         <div><strong className="miles">{totalMiles(stamps).toFixed(1)} mi</strong> club mileage · {stamps.length} runs</div>
         <div className="qr"><img src={await qrDataUrl(checkinUrl)} alt="Your check-in QR code. Show it to an officer at a run." /></div>
