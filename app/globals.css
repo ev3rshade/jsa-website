@@ -1,0 +1,53 @@
+/* Two-color palette. #BC002D on white and white on #BC002D both pass WCAG AA (6.6:1). */
+/* Roles: page is red, ink is white. --red/--white stay fixed for art and QR that need exact colors. */
+:root { --red: #BC002D; --white: #fff; --bg: var(--red); --fg: var(--white); }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-body), system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+main { max-width: 480px; margin: 0 auto; padding: 1rem 1rem 5rem; }
+h1, h2 { margin: 0.5rem 0; }
+a { color: inherit; }
+img { max-width: 100%; }
+
+.tabs { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: var(--fg); padding-bottom: env(safe-area-inset-bottom); }
+.tabs a { flex: 1; min-height: 56px; display: grid; place-items: center; color: var(--bg); text-decoration: none; font-size: 0.8rem; font-weight: 600; }
+
+.hero { background: var(--fg); color: var(--bg); border-radius: 16px; padding: 1.5rem; text-align: center; }
+.hero img { width: 120px; background: var(--red); border-radius: 50%; }
+.panel { border: 2px solid var(--fg); border-radius: 12px; padding: 1rem; margin: 1rem 0; }
+
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.25rem; border: 2px solid var(--fg); border-radius: 999px; background: var(--fg); color: var(--bg); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.button.outline { background: var(--bg); color: var(--fg); }
+.hero .button { background: var(--bg); color: var(--fg); border-color: var(--bg); }
+.button:disabled { opacity: 0.5; cursor: not-allowed; }
+.stack { display: grid; gap: 0.75rem; }
+
+input, select { font: inherit; min-height: 44px; padding: 0 0.5rem; border: 2px solid var(--fg); border-radius: 8px; color: var(--fg); background: var(--bg); }
+.row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+
+.card { background: var(--fg); color: var(--bg); border-radius: 16px; padding: 1.25rem; }
+.card .who { display: flex; gap: 1rem; align-items: center; }
+.avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; overflow: hidden; flex: none; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+/* QR stays white for scanner contrast. */
+.qr { background: var(--white); border-radius: 12px; padding: 0.75rem; display: grid; place-items: center; margin-top: 1rem; }
+.qr img { width: 220px; height: 220px; image-rendering: pixelated; }
+
+.stamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 0.75rem; list-style: none; padding: 0; }
+.stamp { aspect-ratio: 1; border: 3px dashed var(--fg); border-radius: 50%; display: grid; place-items: center; text-align: center; font-size: 0.7rem; padding: 0.5rem; }
+.stamp img { width: 40px; filter: none; }
+
+.toggle { display: flex; border: 2px solid var(--fg); border-radius: 999px; overflow: hidden; }
+.toggle button { flex: 1; min-height: 44px; border: 0; background: var(--bg); color: var(--fg); font: inherit; font-weight: 700; }
+.toggle button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+
+.exercise { border-bottom: 2px solid var(--fg); padding: 1rem 0; }
+.figure { aspect-ratio: 4 / 3; background: var(--fg); color: var(--bg); border-radius: 12px; display: grid; place-items: center; padding: 1rem; text-align: center; font-size: 0.85rem; }
+.reps { font-weight: 700; }
+
+.scanner video { width: 100%; border-radius: 12px; background: var(--fg); }
+.toast { position: fixed; top: 1rem; left: 1rem; right: 1rem; background: var(--fg); color: var(--bg); padding: 1rem; border-radius: 12px; text-align: center; font-weight: 700; }
+table { width: 100%; border-collapse: collapse; }
+td, th { text-align: left; padding: 0.5rem 0.25rem; border-bottom: 1px solid var(--fg); }
+
+/* Potta One ships one weight; keep it at 400 so browsers do not fake-bold it. Last so it beats .button's font: inherit. */
+h1, h2, .tabs a, .button { font-family: var(--font-display), var(--font-body), sans-serif; font-weight: 400; }

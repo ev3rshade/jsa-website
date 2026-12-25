@@ -1,0 +1,13 @@
+import { INSTAGRAM_URL } from "@/lib/site";
+
+export default function About() {
+  return (
+    <div className="stack">
+      <h1>About JSA</h1>
+      <p>The Purdue Japan Student Association brings together students who love Japanese culture. Run Club is our weekly group run: all paces, all levels, and stretching together after.</p>
+      <h2>Officers</h2>
+      <p>Coming soon.</p>
+      <a className="button outline" href={INSTAGRAM_URL}>Follow us on Instagram</a>
+    </div>
+  );
+}

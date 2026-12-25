@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Shiba mascot placeholder">
+  <!-- shortcut: placeholder mascot until the club's real running Shiba art exists -->
+  <path d="M28 30 L40 62 L22 58 Z M92 30 L80 62 L98 58 Z" fill="#fff"/>
+  <ellipse cx="60" cy="68" rx="36" ry="32" fill="#fff"/>
+  <circle cx="47" cy="62" r="4" fill="#BC002D"/>
+  <circle cx="73" cy="62" r="4" fill="#BC002D"/>
+  <ellipse cx="60" cy="76" rx="6" ry="4" fill="#BC002D"/>
+  <path d="M54 84 Q60 90 66 84" stroke="#BC002D" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

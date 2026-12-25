@@ -1,0 +1,90 @@
+# JSA Run Club Website Planning
+
+Purdue Japan Student Association Run Club. Used mostly on phones at runs.
+
+## Theme
+- Two colors only: red + white. Use red for backgrounds and buttons and white for text and the mascot, and the other way round. No third accent color; greys only for disabled states if they're really needed.
+- Check that red/white text contrast meets WCAG AA (pick a red dark enough for white body text).
+- Mascot: a white Shiba Inu that runs. Use it on the homepage hero, the member card and empty states.
+- Mobile-first: design at 375px wide and scale up. Bottom tab bar for the main pages; tap targets at least 44px.
+
+## Stack (Vercel + Neon)
+- **Next.js on Vercel** (free Hobby tier): pages plus API routes in one project.
+- **Neon Postgres** (free tier): members, runs, check-ins.
+- **Auth.js** with two sign-in options, both landing on the same member account:
+  - Google
+  - Email magic link (needs an email sender, e.g. Resend's free tier)
+- **Vercel Blob**: member photos.
+- **Google Calendar embed**: officers edit a shared Google Calendar and the site only displays it. No calendar code.
+
+## Pages
+| Page | Login? | What it does |
+|---|---|---|
+| Homepage | no | Mascot hero, next run (from the calendar), Join button, Instagram link |
+| Calendar | no | Embedded shared Google Calendar |
+| Member card | yes | Digital ID: name, photo, status, stamp collection, club mileage, check-in QR (details below) |
+| Stretches | no | Rebuilt SAM routines as mobile web pages (details below) |
+| Invite QR | no | Big QR pointing to `/join` (the sign-up page), for officers to show at runs and tabling |
+| Join / sign-in | no | Google / email buttons, then a first-time profile (name, photo) |
+| About JSA | no | Who we are, officers, socials |
+| Officer: scanner | officer | In-app camera QR scanner for check-ins (details below) |
+| Officer: check-in | officer | Confirm screen for one scanned member (also opens from the phone camera app) |
+| Officer: members | officer | Member list: set status, dues, alumni, officer flag |
+
+## Member card
+- Name, member photo, membership status (active/alumni, semester, dues paid).
+- **Stamp collection (badges)**: every club run attended adds a stamp to an ever-growing collection grid. No card size, no filling up, no resets. Each run can have its own stamp art; otherwise it uses the default Shiba stamp.
+- **Club mileage**: the total of `distance_mi` across every run the member checked in to. One SQL sum, no stored total.
+- **Check-in QR**: encodes `https://<site>/checkin/<member's random token>`.
+
+## Check-in flow (officer scans member)
+1. An officer taps "Start today's run" and enters a title. This creates a `runs` row. The distance is optional here.
+   - Mileage is logged by hand: the officer enters or fixes the run's `distance_mi` afterwards, and everyone checked in gets it automatically.
+2. The member opens their card and shows the QR.
+3. The officer scans it on the **officer scanner page** (`/officer/scan`), which opens the camera in the browser. It stays open for back-to-back scans and shows a toast after each one.
+   - The browser library (e.g. `qr-scanner`) is needed because iOS Safari has no built-in `BarcodeDetector`. The camera needs HTTPS, which Vercel provides.
+   - Fallback: the phone's built-in camera app also works, because the QR is a `/checkin/<token>` URL that opens the same confirm screen.
+4. The confirm screen shows the member's name and photo (so a screenshot of someone else's QR gets caught) with a "Stamp" button. It records one check-in for today's run.
+   - Officer-only: anyone else gets nothing.
+   - A unique `(member, run)` pair blocks double stamps.
+   - Alumni can check in like active members.
+
+## Stretches
+- Content comes from the 4 PDFs in `stretches/` (SAM Phase 1/2 × Easy/Hard Day by Coach Jay Johnson).
+- **Retype only the exercise names, reps and times.** The PDFs are "All Rights Reserved", so their images are not copied.
+- **Figures: we draw our own** for each exercise, ideally the Shiba mascot doing it. Save them as SVG/PNG in `public/stretches/`.
+- Add a credit line linking to CoachJayJohnson.com.
+- **Drawings are required for launch.** The figure brief, full exercise list and style guide are in `stretches/DRAWINGS.md`.
+- Toggle: Phase (1/2) × Day (Easy/Hard). Remember the choice in `localStorage`, so it works without an account.
+- Content lives in one data file (`stretches.ts`: phase, day, list of `{name, reps, image, alt, cue}`; alt text and cues come from `stretches/DRAWINGS.md`) and one page renders it.
+
+## Data model (Neon)
+- Auth.js adapter tables (users, accounts, sessions, verification tokens).
+- `users` extra columns: `photo_url`, `role` (member | officer), `status` (active | alumni), `dues_paid_semester`, `checkin_token` (random, unique).
+- `runs`: `id`, `date`, `title`, `distance_mi` (nullable until logged), `stamp_image_url` (nullable), `created_by`
+- `checkins`: `user_id`, `run_id`, `checked_by`, `created_at`, unique `(user_id, run_id)`
+
+## Social Media
+- Instagram (for communication): link. No embed, which keeps the pages fast on mobile.
+
+## Build order
+1. Static pages: Homepage, Calendar embed, About, Stretches, Invite QR. Deploy to Vercel. Start the stretch drawings now, since they block launch.
+2. Auth (Google + email) and the profile/photo setup.
+3. Member card with the stamp collection and club mileage, plus the officer scanner, check-in confirm, run mileage editing and members page.
+
+## Out of scope (for now)
+Payments and dues collection, an events admin (we use Google Calendar), leaderboards, push notifications, a native app.
+
+## Decisions
+- Stamps are a collection, not a card that fills up.
+- The first officers are set by hand in Neon (`role = 'officer'`). After that, officers promote others from the members page.
+- Alumni keep their collection and can check in.
+- Domain: the default `*.vercel.app` for now.
+- Stretch drawings must be ready for launch.
+- Mileage comes only from check-ins, using the distance officers log for each run.
+
+## Open questions
+- Stretch PDF problems to check with a coach: Iron Cross listed twice in Phase 2, numbering gaps in Phase 2 Easy, which moves are "each side", and the meaning of Lateral Leg Raise reps. (Full list in `stretches/DRAWINGS.md`.)
+- Theme red: the drawings use `#BC002D` as a placeholder. Lock the site red so the SVGs match it.
+- Who makes per-run stamp art, or is the default Shiba stamp enough for launch?
+- Who are the artists for the stretch drawings, and what's the deadline? (See `stretches/DRAWINGS.md`.)
