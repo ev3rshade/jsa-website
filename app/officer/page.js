@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { getTodaysRun, listRuns, listUsers } from "@/lib/store";
-import { setDistanceAction, startRunAction, updateMemberAction } from "@/app/actions";
+import { formatEventTime } from "@/lib/site";
+import { getTodaysRun, listRuns, listUpcomingEvents, listUsers, today } from "@/lib/store";
+import { addEventAction, deleteEventAction, finishRunAction, setDistanceAction, startRunAction, updateMemberAction } from "@/app/actions";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,10 @@ export default function Officer() {
           <>
             <p>{todaysRun.title} is open for check-ins.</p>
             <Link className="button" href="/officer/scan">Scan member cards</Link>
+            <form action={finishRunAction} className="stack">
+              <input type="hidden" name="runId" value={todaysRun.id} />
+              <button className="button outline">Finish today's run</button>
+            </form>
           </>
         ) : (
           <form action={startRunAction} className="row">
@@ -23,6 +28,31 @@ export default function Officer() {
             <button className="button">Start today's run</button>
           </form>
         )}
+      </section>
+
+      <section className="panel stack">
+        <h2>Calendar</h2>
+        <form action={addEventAction} className="stack">
+          <input name="title" placeholder="Event title" aria-label="Event title" required />
+          <input name="startsAt" type="datetime-local" min={`${today()}T00:00`} aria-label="Event date and time" required />
+          <input name="place" placeholder="Meeting spot" aria-label="Meeting spot" required />
+          <button className="button">Add to calendar</button>
+        </form>
+        <table>
+          <tbody>
+            {listUpcomingEvents().map((event) => (
+              <tr key={event.id}>
+                <td>{formatEventTime(event.startsAt)}<br />{event.title}<br />{event.place}</td>
+                <td>
+                  <form action={deleteEventAction}>
+                    <input type="hidden" name="eventId" value={event.id} />
+                    <button className="button outline" aria-label={`Delete ${event.title}`}>Delete</button>
+                  </form>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
 
       <section className="panel">

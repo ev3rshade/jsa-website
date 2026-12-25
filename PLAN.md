@@ -15,13 +15,13 @@ Purdue Japan Student Association Run Club. Used mostly on phones at runs.
   - Google
   - Email magic link (needs an email sender, e.g. Resend's free tier)
 - **Vercel Blob**: member photos.
-- **Google Calendar embed**: officers edit a shared Google Calendar and the site only displays it. No calendar code.
+- **Club calendar**: events live in Neon. Officers add and delete them in Officer tools; everyone else only sees them.
 
 ## Pages
 | Page | Login? | What it does |
 |---|---|---|
 | Homepage | no | Mascot hero, next run (from the calendar), Join button, Instagram link |
-| Calendar | no | Embedded shared Google Calendar |
+| Calendar | no | Upcoming events as tile cards, latest first |
 | Member card | yes | Digital ID: name, photo, status, stamp collection, club mileage, check-in QR (details below) |
 | Stretches | no | Rebuilt SAM routines as mobile web pages (details below) |
 | Invite QR | no | Big QR pointing to `/join` (the sign-up page), for officers to show at runs and tabling |
@@ -62,18 +62,19 @@ Purdue Japan Student Association Run Club. Used mostly on phones at runs.
 - Auth.js adapter tables (users, accounts, sessions, verification tokens).
 - `users` extra columns: `photo_url`, `role` (member | officer), `status` (active | alumni), `dues_paid_semester`, `checkin_token` (random, unique).
 - `runs`: `id`, `date`, `title`, `distance_mi` (nullable until logged), `stamp_image_url` (nullable), `created_by`
+- `events`: `id`, `starts_at` (Purdue wall-clock time, no zone), `title`, `place`
 - `checkins`: `user_id`, `run_id`, `checked_by`, `created_at`, unique `(user_id, run_id)`
 
 ## Social Media
 - Instagram (for communication): link. No embed, which keeps the pages fast on mobile.
 
 ## Build order
-1. Static pages: Homepage, Calendar embed, About, Stretches, Invite QR. Deploy to Vercel. Start the stretch drawings now, since they block launch.
+1. Static pages: Homepage, Calendar, About, Stretches, Invite QR. Deploy to Vercel. Start the stretch drawings now, since they block launch.
 2. Auth (Google + email) and the profile/photo setup.
 3. Member card with the stamp collection and club mileage, plus the officer scanner, check-in confirm, run mileage editing and members page.
 
 ## Out of scope (for now)
-Payments and dues collection, an events admin (we use Google Calendar), leaderboards, push notifications, a native app.
+Payments and dues collection, leaderboards, push notifications, a native app.
 
 ## Decisions
 - Stamps are a collection, not a card that fills up.

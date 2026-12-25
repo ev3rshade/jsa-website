@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { X } from "lucide-react";
 import QrScanner from "qr-scanner";
 import { ConfirmStamp } from "../confirm-stamp";
 
@@ -42,6 +44,7 @@ export default function Scan() {
       {error && <p className="panel">{error}</p>}
       <video ref={videoRef} hidden={Boolean(token)} />
       {token && <ConfirmStamp token={token} onDone={finish} />}
+      <Link className="button round" href="/officer" aria-label="Close scanner" title="Close scanner"><X size={28} aria-hidden="true" /></Link>
     </div>
   );
 }
