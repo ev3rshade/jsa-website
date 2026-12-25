@@ -21,7 +21,7 @@ Purdue Japan Student Association Run Club. Used mostly on phones at runs.
 | Calendar | no | Upcoming events as tile cards, latest first |
 | Member card | yes | Digital ID: name, status, stamp collection, club mileage, check-in QR (details below) |
 | Stretches | no | Rebuilt SAM routines as mobile web pages (details below) |
-| Invite QR | no | Big QR pointing to `/join` (the sign-up page), for officers to show at runs and tabling |
+| Invitation card | no | Big QR pointing to `/join` (the sign-up page) with Share and Copy link buttons, for officers to show at runs and tabling |
 | Join / sign-in | no | Create an account (name, email, password) or sign in |
 | About JSA | no | Who we are, officers, socials |
 | Officer: scanner | officer | In-app camera QR scanner for check-ins (details below) |
@@ -67,7 +67,7 @@ Purdue Japan Student Association Run Club. Used mostly on phones at runs.
 - Instagram (for communication): link. No embed, which keeps the pages fast on mobile.
 
 ## Build order
-1. Static pages: Homepage, Calendar, About, Stretches, Invite QR. Deploy to Vercel. Start the stretch drawings now, since they block launch.
+1. Static pages: Homepage, Calendar, About, Stretches, Invitation card. Deploy to Vercel. Start the stretch drawings now, since they block launch.
 2. Email + password sign-in.
 3. Member card with the stamp collection and club mileage, plus the officer scanner, check-in confirm, run mileage editing and members page.
 
