@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { ROUTINES } from "@/lib/stretches";
+import { ROUTINES, WARM_UP } from "@/lib/stretches";
 
 const STORAGE_KEY = "stretch-level";
 
@@ -16,12 +16,25 @@ function Toggle({ label, options, value, onChange }) {
   );
 }
 
+function Slider({ label, options, value, onChange }) {
+  const [[left, leftText], [right, rightText]] = options;
+  const isRight = value === right;
+  return (
+    <div className="slider">
+      {/* Label taps are a pointer shortcut; keyboard and screen readers use the button. */}
+      <span aria-hidden="true" data-on={!isRight} onClick={() => onChange(left)}>{leftText}</span>
+      <button type="button" aria-label={`${label}: ${isRight ? rightText : leftText}`} data-right={isRight} onClick={() => onChange(isRight ? left : right)} />
+      <span aria-hidden="true" data-on={isRight} onClick={() => onChange(right)}>{rightText}</span>
+    </div>
+  );
+}
+
 export function Stretches() {
-  const [level, setLevel] = useState({ phase: 1, day: "easy" });
+  const [level, setLevel] = useState({ tab: "cooldown", phase: 1, day: "easy" });
 
   useEffect(() => {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (ROUTINES.some((r) => r.phase === saved?.phase && r.day === saved?.day)) setLevel(saved);
+    if (ROUTINES.some((r) => r.phase === saved?.phase && r.day === saved?.day)) setLevel({ tab: "cooldown", ...saved });
   }, []);
 
   function choose(change) {
@@ -30,19 +43,24 @@ export function Stretches() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
   }
 
-  const routine = ROUTINES.find((r) => r.phase === level.phase && r.day === level.day);
+  const warmUp = level.tab === "warm-up";
+  const routine = warmUp ? WARM_UP : ROUTINES.find((r) => r.phase === level.phase && r.day === level.day);
 
   return (
     <div className="stack">
-      <Toggle label="Phase" options={[[1, "Phase 1"], [2, "Phase 2"]]} value={level.phase} onChange={(phase) => choose({ phase })} />
-      <Toggle label="Day" options={[["easy", "Easy day"], ["hard", "Hard day"]]} value={level.day} onChange={(day) => choose({ day })} />
+      <Toggle label="Routine" options={[["warm-up", "Warm up"], ["cooldown", "Cooldown"]]} value={level.tab} onChange={(tab) => choose({ tab })} />
+      {!warmUp && <Slider label="Phase" options={[[1, "Phase 1"], [2, "Phase 2"]]} value={level.phase} onChange={(phase) => choose({ phase })} />}
+      {!warmUp && <Slider label="Day" options={[["easy", "Easy day"], ["hard", "Hard day"]]} value={level.day} onChange={(day) => choose({ day })} />}
       {routine.sections.map((section) => (
         <section key={section.title}>
           <h2>{section.title}</h2>
+          {section.video && (
+            <iframe className="video" src={`https://www.youtube-nocookie.com/embed/${section.video}`} title={`${section.title} video`} loading="lazy" allowFullScreen />
+          )}
           {section.exercises.map((exercise, i) => (
             <article key={i} className="exercise">
               {/* shortcut: placeholder frame until /public/stretches/<slug>.svg drawings exist (required for launch). */}
-              <div className="figure" role="img" aria-label={exercise.alt}>Drawing coming: {exercise.alt}</div>
+              {exercise.alt && <div className="figure" role="img" aria-label={exercise.alt}>Drawing coming: {exercise.alt}</div>}
               <h3>{exercise.name}</h3>
               <div className="reps">× {exercise.reps}</div>
               <p>{exercise.cue}</p>

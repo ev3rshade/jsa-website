@@ -52,7 +52,8 @@ Purdue Japan Student Association Run Club. Used mostly on phones at runs.
 - **Figures: we draw our own** for each exercise, ideally the Shiba mascot doing it. Save them as SVG/PNG in `public/stretches/`.
 - Add a credit line linking to CoachJayJohnson.com.
 - **Drawings are required for launch.** The figure brief, full exercise list and style guide are in `stretches/DRAWINGS.md`.
-- Toggle: Phase (1/2) × Day (Easy/Hard). Remember the choice in `localStorage`, so it works without an account.
+- Warm up tab: Lunge Matrix, then Leg Swings, with Coach Jay's YouTube videos embedded instead of drawings.
+- Cooldown tab: Phase (1/2) × Day (Easy/Hard). Remember the choice in `localStorage`, so it works without an account.
 - Content lives in one data file (`stretches.ts`: phase, day, list of `{name, reps, image, alt, cue}`; alt text and cues come from `stretches/DRAWINGS.md`) and one page renders it.
 
 ## Data model (Neon)
