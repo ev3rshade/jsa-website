@@ -30,7 +30,7 @@ Purdue Japan Student Association Run Club. Used mostly on phones at runs.
 
 ## Member card
 - Name, membership status (active/alumni, semester, dues paid).
-- **Stamp collection (badges)**: every club run attended adds a stamp to an ever-growing collection grid. No card size, no filling up, no resets. Each run can have its own stamp art; otherwise it uses the default Shiba stamp.
+- **Stamp collection (badges)**: every club run attended adds a stamp to an ever-growing collection grid. It opens in a pop-up from the card's "See stamps" button. No card size, no filling up, no resets. Each run can have its own stamp art; otherwise it uses the default Shiba stamp.
 - **Club mileage**: the total of `distance_mi` across every run the member checked in to. One SQL sum, no stored total.
 - **Check-in QR**: encodes `https://<site>/checkin/<member's random token>`.
 
