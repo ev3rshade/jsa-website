@@ -9,7 +9,8 @@ export function JoinForm({ startNew }) {
 
   async function submit(event) {
     event.preventDefault();
-    const { name, email, password } = Object.fromEntries(new FormData(event.currentTarget));
+    const { name, email, password, confirmPassword } = Object.fromEntries(new FormData(event.currentTarget));
+    if (isNew && password !== confirmPassword) return setError("Passwords don't match.");
     setPending(true);
     setError(null);
     const request = isNew ? authClient.signUp.email({ name: name.trim(), email, password }) : authClient.signIn.email({ email, password });
@@ -40,6 +41,7 @@ export function JoinForm({ startNew }) {
           maxLength={128}
           required
         />
+        {isNew && <input name="confirmPassword" type="password" placeholder="Confirm password" aria-label="Confirm password" autoComplete="new-password" maxLength={128} required />}
         <button className="button" disabled={pending}>{isNew ? "Create account" : "Sign in"}</button>
         {!isNew && <p><small>Forgot your password? Ask an officer at a run for a reset link.</small></p>}
       </form>
