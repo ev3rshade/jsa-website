@@ -1,60 +1,72 @@
 "use server";
 import { revalidatePath } from "next/cache";
-import { DEMO_OFFICER_ID, addEvent, deleteEvent, finishRun, getUserByToken, setRunDistance, stamp, startRun, updateUser } from "@/lib/store";
+import { addEvent, deleteEvent, finishRun, getUserByToken, setRunDistance, stamp, startRun, updateUser } from "@/lib/store";
+import { requireOfficer } from "@/lib/session";
 
-// shortcut: no auth yet, every caller acts as the demo officer; add Auth.js + an officer role check to each action before launch.
+// Actions can be called directly without loading a page, so each one checks for an officer itself.
 
 export async function lookupMember(token) {
-  const user = getUserByToken(token);
-  return user ? { name: user.name, status: user.status, photoUrl: user.photoUrl } : null;
+  await requireOfficer();
+  const user = await getUserByToken(token);
+  return user ? { name: user.name, status: user.status, photoUrl: user.image } : null;
 }
 
 export async function stampMember(token) {
-  const user = getUserByToken(token);
+  const officer = await requireOfficer();
+  const user = await getUserByToken(token);
   if (!user) return "unknown";
-  const result = stamp(user.id, DEMO_OFFICER_ID);
+  const result = await stamp(user.id, officer.id);
   revalidatePath("/card");
   return result;
 }
 
 export async function startRunAction(formData) {
-  startRun(formData.get("title").trim() || "Club run");
+  await requireOfficer();
+  await startRun(formData.get("title").trim() || "Club run");
   revalidatePath("/officer");
 }
 
 export async function finishRunAction(formData) {
-  finishRun(Number(formData.get("runId")));
+  await requireOfficer();
+  await finishRun(Number(formData.get("runId")));
   revalidatePath("/officer");
 }
 
 export async function setDistanceAction(formData) {
+  await requireOfficer();
   const miles = Number(formData.get("distanceMi"));
   if (!Number.isFinite(miles) || miles < 0 || miles > 100) throw new Error(`Bad distance: ${formData.get("distanceMi")}`);
-  setRunDistance(Number(formData.get("runId")), miles);
+  await setRunDistance(Number(formData.get("runId")), miles);
   revalidatePath("/officer");
   revalidatePath("/card");
 }
 
 export async function addEventAction(formData) {
+  await requireOfficer();
   const startsAt = formData.get("startsAt");
   const title = formData.get("title").trim();
   const place = formData.get("place").trim();
   if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(startsAt) || Number.isNaN(Date.parse(startsAt)) || !title || !place) throw new Error(`Bad event: ${startsAt}/${title}/${place}`);
-  addEvent({ startsAt, title, place });
+  await addEvent({ startsAt, title, place });
   revalidatePath("/officer");
   revalidatePath("/calendar");
 }
 
 export async function deleteEventAction(formData) {
-  deleteEvent(Number(formData.get("eventId")));
+  await requireOfficer();
+  await deleteEvent(Number(formData.get("eventId")));
   revalidatePath("/officer");
   revalidatePath("/calendar");
 }
 
 export async function updateMemberAction(formData) {
+  const officer = await requireOfficer();
+  const userId = formData.get("userId");
   const role = formData.get("role");
   const status = formData.get("status");
   if (!["member", "officer"].includes(role) || !["active", "alumni"].includes(status)) throw new Error(`Bad role/status: ${role}/${status}`);
-  updateUser(Number(formData.get("userId")), { role, status });
+  // Keeps at least one officer.
+  if (userId === officer.id && role !== "officer") throw new Error("You can't remove your own officer role.");
+  await updateUser(userId, { role, status });
   revalidatePath("/officer");
 }

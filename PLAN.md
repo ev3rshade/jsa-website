@@ -11,10 +11,7 @@ Purdue Japan Student Association Run Club. Used mostly on phones at runs.
 ## Stack (Vercel + Neon)
 - **Next.js on Vercel** (free Hobby tier): pages plus API routes in one project.
 - **Neon Postgres** (free tier): members, runs, check-ins.
-- **Auth.js** with two sign-in options, both landing on the same member account:
-  - Google
-  - Email magic link (needs an email sender, e.g. Resend's free tier)
-- **Vercel Blob**: member photos.
+- **Google sign-in for everyone** through Better Auth. No passwords. Officers are members with `role = 'officer'`.
 - **Club calendar**: events live in Neon. Officers add and delete them in Officer tools; everyone else only sees them.
 
 ## Pages
@@ -22,17 +19,17 @@ Purdue Japan Student Association Run Club. Used mostly on phones at runs.
 |---|---|---|
 | Homepage | no | Mascot hero, next run (from the calendar), Join button, Instagram link |
 | Calendar | no | Upcoming events as tile cards, latest first |
-| Member card | yes | Digital ID: name, photo, status, stamp collection, club mileage, check-in QR (details below) |
+| Member card | yes | Digital ID: name, Google photo, status, stamp collection, club mileage, check-in QR (details below) |
 | Stretches | no | Rebuilt SAM routines as mobile web pages (details below) |
 | Invite QR | no | Big QR pointing to `/join` (the sign-up page), for officers to show at runs and tabling |
-| Join / sign-in | no | Google / email buttons, then a first-time profile (name, photo) |
+| Join / sign-in | no | Google button |
 | About JSA | no | Who we are, officers, socials |
 | Officer: scanner | officer | In-app camera QR scanner for check-ins (details below) |
 | Officer: check-in | officer | Confirm screen for one scanned member (also opens from the phone camera app) |
-| Officer: members | officer | Member list: set status, dues, alumni, officer flag |
+| Officer: members | officer | Search members, set active/alumni and officer role |
 
 ## Member card
-- Name, member photo, membership status (active/alumni, semester, dues paid).
+- Name, Google photo, membership status (active/alumni, semester, dues paid).
 - **Stamp collection (badges)**: every club run attended adds a stamp to an ever-growing collection grid. No card size, no filling up, no resets. Each run can have its own stamp art; otherwise it uses the default Shiba stamp.
 - **Club mileage**: the total of `distance_mi` across every run the member checked in to. One SQL sum, no stored total.
 - **Check-in QR**: encodes `https://<site>/checkin/<member's random token>`.
@@ -59,8 +56,8 @@ Purdue Japan Student Association Run Club. Used mostly on phones at runs.
 - Content lives in one data file (`stretches.ts`: phase, day, list of `{name, reps, image, alt, cue}`; alt text and cues come from `stretches/DRAWINGS.md`) and one page renders it.
 
 ## Data model (Neon)
-- Auth.js adapter tables (users, accounts, sessions, verification tokens).
-- `users` extra columns: `photo_url`, `role` (member | officer), `status` (active | alumni), `dues_paid_semester`, `checkin_token` (random, unique).
+- Tables are in `db/schema.sql`, with camelCase column names. Better Auth's are `users`, `account`, `session` and `verification`.
+- `users` extra columns: `role` (member | officer), `status` (active | alumni), `dues_paid_semester`, `checkin_token` (random, unique).
 - `runs`: `id`, `date`, `title`, `distance_mi` (nullable until logged), `stamp_image_url` (nullable), `created_by`
 - `events`: `id`, `starts_at` (Purdue wall-clock time, no zone), `title`, `place`
 - `checkins`: `user_id`, `run_id`, `checked_by`, `created_at`, unique `(user_id, run_id)`
@@ -70,7 +67,7 @@ Purdue Japan Student Association Run Club. Used mostly on phones at runs.
 
 ## Build order
 1. Static pages: Homepage, Calendar, About, Stretches, Invite QR. Deploy to Vercel. Start the stretch drawings now, since they block launch.
-2. Auth (Google + email) and the profile/photo setup.
+2. Google sign-in.
 3. Member card with the stamp collection and club mileage, plus the officer scanner, check-in confirm, run mileage editing and members page.
 
 ## Out of scope (for now)
@@ -78,7 +75,7 @@ Payments and dues collection, leaderboards, push notifications, a native app.
 
 ## Decisions
 - Stamps are a collection, not a card that fills up.
-- The first officers are set by hand in Neon (`role = 'officer'`). After that, officers promote others from the members page.
+- The first officer is set by hand in Neon (`role = 'officer'`). After that, officers promote others from Officer tools.
 - Alumni keep their collection and can check in.
 - Domain: the default `*.vercel.app` for now.
 - Stretch drawings must be ready for launch.

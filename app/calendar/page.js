@@ -3,8 +3,8 @@ import { listUpcomingEvents } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
-export default function Calendar() {
-  const events = listUpcomingEvents();
+export default async function Calendar() {
+  const events = await listUpcomingEvents();
   return (
     <>
       <h1>Calendar</h1>

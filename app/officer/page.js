@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { formatEventTime } from "@/lib/site";
 import { getTodaysRun, listRuns, listUpcomingEvents, listUsers, today } from "@/lib/store";
+import { requireOfficer } from "@/lib/session";
 import { addEventAction, deleteEventAction, finishRunAction, setDistanceAction, startRunAction, updateMemberAction } from "@/app/actions";
 
 export const dynamic = "force-dynamic";
 
-export default function Officer() {
-  const todaysRun = getTodaysRun();
+export default async function Officer({ searchParams }) {
+  const officer = await requireOfficer();
+  const search = String((await searchParams).q ?? "").trim();
+  const [todaysRun, events, runs, users] = await Promise.all([getTodaysRun(), listUpcomingEvents(), listRuns(), listUsers(search)]);
   return (
     <div className="stack">
       <h1>Officer tools</h1>
@@ -40,7 +43,7 @@ export default function Officer() {
         </form>
         <table>
           <tbody>
-            {listUpcomingEvents().map((event) => (
+            {events.map((event) => (
               <tr key={event.id}>
                 <td>{formatEventTime(event.startsAt)}<br />{event.title}<br />{event.place}</td>
                 <td>
@@ -59,7 +62,7 @@ export default function Officer() {
         <h2>Runs and mileage</h2>
         <table>
           <tbody>
-            {listRuns().map((run) => (
+            {runs.map((run) => (
               <tr key={run.id}>
                 <td>{run.date}<br />{run.title}</td>
                 <td>
@@ -75,13 +78,18 @@ export default function Officer() {
         </table>
       </section>
 
-      <section className="panel">
+      <section className="panel stack" id="members">
         <h2>Members</h2>
+        <form action="/officer#members" className="row">
+          <input name="q" type="search" placeholder="Search name or email" aria-label="Search members by name or email" defaultValue={search} />
+          <button className="button outline">Search</button>
+        </form>
+        {users.length === 0 && <p>No members found.</p>}
         <table>
           <tbody>
-            {listUsers().map((user) => (
+            {users.map((user) => (
               <tr key={user.id}>
-                <td>{user.name}</td>
+                <td style={{ overflowWrap: "anywhere" }}>{user.name}<br /><small>{user.email}</small></td>
                 <td>
                   <form action={updateMemberAction} className="row">
                     <input type="hidden" name="userId" value={user.id} />
@@ -89,10 +97,14 @@ export default function Officer() {
                       <option value="active">Active</option>
                       <option value="alumni">Alumni</option>
                     </select>
-                    <select name="role" defaultValue={user.role} aria-label={`Role for ${user.name}`}>
-                      <option value="member">Member</option>
-                      <option value="officer">Officer</option>
-                    </select>
+                    {user.id === officer.id ? (
+                      <input type="hidden" name="role" value="officer" />
+                    ) : (
+                      <select name="role" defaultValue={user.role} aria-label={`Role for ${user.name}`}>
+                        <option value="member">Member</option>
+                        <option value="officer">Officer</option>
+                      </select>
+                    )}
                     <button className="button outline">Save</button>
                   </form>
                 </td>

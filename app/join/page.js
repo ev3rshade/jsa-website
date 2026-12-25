@@ -1,12 +1,17 @@
-export default function Join() {
+import { redirect } from "next/navigation";
+import { currentUser } from "@/lib/session";
+import { GoogleButton } from "./google-button";
+
+export default async function Join({ searchParams }) {
+  if (await currentUser()) redirect("/card");
+  const { error } = await searchParams;
   return (
     <div className="stack">
       <h1>Join the club</h1>
-      <p>Sign in once, set your name and photo, and your member card is ready.</p>
-      {/* shortcut: buttons are inert until Auth.js (Google + email magic link) is wired up. */}
-      <button className="button" disabled>Continue with Google</button>
-      <button className="button outline" disabled>Email me a sign-in link</button>
-      <p><small>Sign-in is not built yet in this prototype. Try the demo <a href="/card">member card</a>.</small></p>
+      <p>Sign in with Google to get your member card, or to get back to it.</p>
+      {error && <p className="panel" role="alert">Google sign-in didn't work. Please try again.</p>}
+      <GoogleButton />
+      <p><small>We keep your Google name, email and photo, plus the runs you check in to.</small></p>
     </div>
   );
 }
