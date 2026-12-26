@@ -53,7 +53,6 @@ export default async function Card() {
           )}
         </StampsDialog>
       </section>
-      {user.role === "officer" && <Link className="button outline" href="/officer">Officer tools</Link>}
     </div>
   );
 }

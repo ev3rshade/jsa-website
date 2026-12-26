@@ -3,11 +3,16 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { addEvent, deleteEvent, finishRun, getTodaysActivity, getTodaysRun, getUser, getUserByToken, listUpcomingEvents, setRunDistance, signWaiver, stamp, startRun, today, updateUser } from "@/lib/store";
 import { createResetToken } from "@/lib/auth";
-import { requireOfficer, requireUser } from "@/lib/session";
+import { currentUser, requireOfficer, requireUser } from "@/lib/session";
 import { qrDataUrl, siteUrl } from "@/lib/site";
 import { sameName } from "@/lib/waiver-text";
 
 // Actions can be called directly without loading a page, so each one checks who is asking itself.
+
+// Only decides whether the top bar shows Officer tools. The officer pages check for themselves.
+export async function isOfficer() {
+  return (await currentUser())?.role === "officer";
+}
 
 // guardian is undefined for adults. Returns { error } to show, or {}.
 export async function signWaiverAction({ activity, date, signature, guardian }) {

@@ -2,16 +2,22 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { authClient } from "@/lib/auth-client";
+import { isOfficer } from "./actions";
 
 // Checks the session in the browser, so static pages stay static and load without the database.
 export function AuthButton() {
   const menu = useRef(null);
   const [signedIn, setSignedIn] = useState(null);
+  const [officer, setOfficer] = useState(false);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     authClient.getSession().then(({ data }) => setSignedIn(Boolean(data)), () => setSignedIn(false));
   }, []);
+
+  useEffect(() => {
+    if (signedIn) isOfficer().then(setOfficer, () => {});
+  }, [signedIn]);
 
   async function signOut() {
     setFailed(false);
@@ -24,6 +30,7 @@ export function AuthButton() {
   if (!signedIn) return <Link className="button" href="/login">Log in</Link>;
   return (
     <>
+      {officer && <Link className="button outline small" href="/officer">Officer tools</Link>}
       <details ref={menu} className="menu">
         <summary aria-label="Account"><img src="/shiba.svg" alt="" /></summary>
         <div onClick={() => { menu.current.open = false; }}>
