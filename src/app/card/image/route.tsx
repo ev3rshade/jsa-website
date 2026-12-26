@@ -29,7 +29,7 @@ export async function GET() {
       <div style={{ ...column, width: "100%", height: "100%", padding: 60, background: RED, color: "#fff", fontFamily: "Potta One" }}>
         <div style={{ ...column, flex: 1, width: "100%", justifyContent: "space-between", padding: 60, borderRadius: 48, background: "#fff", color: RED }}>
           <div style={{ display: "flex", fontSize: 48 }}>Purdue JSA Run Club</div>
-          <img src={shiba} width={220} height={220} style={{ background: RED, borderRadius: 110 }} />
+          <img alt="" src={shiba} width={220} height={220} style={{ background: RED, borderRadius: 110 }} />
           <div style={{ display: "block", lineClamp: 3, maxWidth: 840, fontSize: name.length > 20 ? 56 : 76, lineHeight: 1.2, textAlign: "center", wordBreak: "break-word" }}>{name}</div>
           {handles.length > 0 && (
             <div style={column}>
@@ -44,7 +44,7 @@ export async function GET() {
             <div style={{ display: "flex", gap: 30 }}>
               {shown.map((run) => (
                 <div key={run.id} style={{ ...column, justifyContent: "center", width: 240, height: 240, padding: 24, border: `6px dashed ${RED}`, borderRadius: 120, fontSize: 24, textAlign: "center" }}>
-                  <img src={shiba} width={70} height={70} style={{ background: RED, borderRadius: 35 }} />
+                  <img alt="" src={shiba} width={70} height={70} style={{ background: RED, borderRadius: 35 }} />
                   <div style={{ display: "block", lineClamp: 2, maxWidth: 180, wordBreak: "break-word" }}>{run.title}</div>
                   <div style={{ display: "flex", fontSize: 20 }}>{run.date}</div>
                 </div>

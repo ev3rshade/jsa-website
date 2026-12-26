@@ -42,9 +42,9 @@ export function Scanner() {
   return (
     <div className="stack scanner">
       <h1>Scan member cards</h1>
-      {toast && <div className="toast" role="status">{toast}</div>}
+      {toast && <output className="toast">{toast}</output>}
       {error && <p className="panel">{error}</p>}
-      <video ref={videoRef} hidden={Boolean(token)} />
+      <video ref={videoRef} muted hidden={Boolean(token)} />
       {token && <ConfirmStamp token={token} onDone={finish} />}
       <Link className="button round" href="/calendar" aria-label="Close scanner" title="Close scanner"><X size={28} aria-hidden="true" /></Link>
     </div>

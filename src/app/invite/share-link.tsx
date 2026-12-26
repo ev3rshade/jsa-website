@@ -1,12 +1,13 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+
+const neverChanges = () => () => {};
 
 export function ShareLink({ url }: { url: string }) {
-  const [canShare, setCanShare] = useState(false);
   const [failed, setFailed] = useState(false);
 
   // Only the browser knows, so the server renders no button. Missing on plain http and some desktop browsers.
-  useEffect(() => setCanShare(Boolean(navigator.share)), []);
+  const canShare = useSyncExternalStore(neverChanges, () => "share" in navigator, () => false);
 
   async function share() {
     setFailed(false);

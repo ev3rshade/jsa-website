@@ -30,7 +30,7 @@ export async function buildWaivers(waivers: Omit<SignedWaiver, "userId">[]) {
   const [form] = await pdf.embedPdf(await asset("waiver.pdf"), [1]);
   const covers = (font: PDFFont, text: string) => {
     const characters = new Set(font.getCharacterSet());
-    return [...text].every((c) => characters.has(c.codePointAt(0)!));
+    return Array.from(text).every((c) => characters.has(c.codePointAt(0)!));
   };
   const fonts = [await pdf.embedFont(StandardFonts.Helvetica)];
   const typed = waivers.flatMap(({ activity, name, signature, guardian }) => [activity, name, signature, guardian ?? ""]);
@@ -55,7 +55,7 @@ export async function buildWaivers(waivers: Omit<SignedWaiver, "userId">[]) {
       const text = value.normalize("NFC");
       // Letters no font has (Korean, some Chinese) print as "?"; the database keeps the real name.
       const font = fonts.find((font) => covers(font, text)) ?? fonts.at(-1)!;
-      const known = covers(font, text) ? text : [...text].map((c) => (covers(font, c) ? c : "?")).join("");
+      const known = covers(font, text) ? text : Array.from(text).map((c) => (covers(font, c) ? c : "?")).join("");
       page.drawText(known, { x, y, font, size: Math.min(10, width / font.widthOfTextAtSize(known, 1)) });
     }
   }

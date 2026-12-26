@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState, type SubmitEvent } from "react";
 import { authClient } from "@/lib/auth-client";
 
@@ -19,8 +20,8 @@ export function ResetForm({ token }: { token: string }) {
   if (state.done) {
     return (
       <>
-        <p role="status">Password changed. Log in with your new password.</p>
-        <a className="button" href="/login">Log in</a>
+        <p><output>Password changed. Log in with your new password.</output></p>
+        <Link className="button" href="/login">Log in</Link>
       </>
     );
   }

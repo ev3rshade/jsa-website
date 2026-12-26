@@ -68,7 +68,7 @@ export async function startRunAction(formData: FormData) {
   await requireOfficer();
   const eventId = Number(formData.get("eventId"));
   const event = (await listUpcomingEvents()).find(({ id, startsAt }) => id === eventId && startsAt.startsWith(today()));
-  if (!event) throw new Error(`No event today with id ${formData.get("eventId")}`);
+  if (!event) throw new Error(`No event today with id ${formData.get("eventId") as string}`);
   // Another officer may have started it since this page loaded; join that run instead of opening a second.
   if (!(await getTodaysRun())) await startRun(event.title);
   revalidatePath("/officer");
@@ -85,7 +85,7 @@ export async function finishRunAction(formData: FormData) {
 export async function setDistanceAction(formData: FormData) {
   await requireOfficer();
   const miles = Number(formData.get("distanceMi"));
-  if (!Number.isFinite(miles) || miles < 0 || miles > 100) throw new Error(`Bad distance: ${formData.get("distanceMi")}`);
+  if (!Number.isFinite(miles) || miles < 0 || miles > 100) throw new Error(`Bad distance: ${formData.get("distanceMi") as string}`);
   await setRunDistance(Number(formData.get("runId")), miles);
   revalidatePath("/officer");
   revalidatePath("/card");

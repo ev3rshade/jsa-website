@@ -20,8 +20,8 @@ export function ResetLink({ userId, name }: { userId: string; name: string }) {
     );
   }
   return (
-    <div role="status">
-      <p>Have {name} scan this in person. It works once, for 1 hour.</p>
+    <div>
+      <p><output>Have {name} scan this in person. It works once, for 1 hour.</output></p>
       <div className="qr"><img src={link.qr} alt={`QR code for ${name} to set a new password`} /></div>
       <p style={{ overflowWrap: "anywhere" }}><small>{link.url}</small></p>
       <button className="button outline" onClick={() => setLink(null)}>Done</button>

@@ -10,7 +10,7 @@ export function EditProfile({ name, displayName, strava, stravaPublic, instagram
 
   async function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    const input = Object.fromEntries(new FormData(event.currentTarget));
+    const input = Object.fromEntries(new FormData(event.currentTarget)) as Record<string, string>;
     setPending(true);
     setError(null);
     const { error } = await updateProfileAction(input).catch(() => ({ error: "Something went wrong. Please try again." }));

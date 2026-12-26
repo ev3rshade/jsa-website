@@ -1,20 +1,22 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { ROUTINES, WARM_UP } from "@/lib/stretches";
 
 const STORAGE_KEY = "stretch-level";
+
+const neverChanges = () => () => {};
 
 type Level = { tab: "warm-up" | "cooldown"; phase: number; day: string };
 
 function Toggle<T extends string>({ label, options, value, onChange }: { label: string; options: [T, string][]; value: T; onChange: (value: T) => void }) {
   return (
-    <div className="toggle" role="group" aria-label={label}>
+    <fieldset className="toggle" aria-label={label}>
       {options.map(([optionValue, text]) => (
         <button key={optionValue} type="button" aria-pressed={value === optionValue} onClick={() => onChange(optionValue)}>
           {text}
         </button>
       ))}
-    </div>
+    </fieldset>
   );
 }
 
@@ -32,16 +34,14 @@ function Slider<T>({ label, options, value, onChange }: { label: string; options
 }
 
 export function Stretches() {
-  const [level, setLevel] = useState<Level>({ tab: "cooldown", phase: 1, day: "easy" });
-
-  useEffect(() => {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)!);
-    if (ROUTINES.some((r) => r.phase === saved?.phase && r.day === saved?.day)) setLevel({ tab: "cooldown", ...saved });
-  }, []);
+  const saved: Level | null = JSON.parse(useSyncExternalStore(neverChanges, () => localStorage.getItem(STORAGE_KEY), () => null) ?? "null");
+  const [chosen, setChosen] = useState<Level | null>(null);
+  const known = ROUTINES.some((r) => r.phase === saved?.phase && r.day === saved?.day);
+  const level: Level = chosen ?? { tab: "cooldown", phase: 1, day: "easy", ...(known && saved) };
 
   function choose(change: Partial<Level>) {
     const next = { ...level, ...change };
-    setLevel(next);
+    setChosen(next);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
   }
 
@@ -62,7 +62,7 @@ export function Stretches() {
           {section.exercises.map((exercise, i) => (
             <article key={i} className="exercise">
               {/* shortcut: placeholder frame until /public/stretches/<slug>.svg drawings exist (required for launch). */}
-              {exercise.alt && <div className="figure" role="img" aria-label={exercise.alt}>Drawing coming: {exercise.alt}</div>}
+              {exercise.alt && <div className="figure">Drawing coming: {exercise.alt}</div>}
               <h3>{exercise.name}</h3>
               <div className="reps">× {exercise.reps}</div>
               <p>{exercise.cue}</p>

@@ -1,10 +1,20 @@
 "use client";
-import type { ReactNode, RefObject } from "react";
+import { useEffect, type ReactNode, type RefObject } from "react";
 
 export function Modal({ ref, title, children }: { ref: RefObject<HTMLDialogElement | null>; title: string; children: ReactNode }) {
+  // The padding sits on the inner div, so a click on the dialog itself is a click on the backdrop.
+  // shortcut: replace with closedby="any" once Safari supports it.
+  useEffect(() => {
+    const dialog = ref.current!;
+    const closeOnBackdrop = (event: MouseEvent) => {
+      if (event.target === dialog) dialog.close();
+    };
+    dialog.addEventListener("click", closeOnBackdrop);
+    return () => dialog.removeEventListener("click", closeOnBackdrop);
+  }, [ref]);
+
   return (
-    // The padding sits on the inner div, so a click on the dialog itself is a click on the backdrop.
-    <dialog ref={ref} className="modal" aria-label={title} onClick={(e) => e.target === ref.current && ref.current!.close()}>
+    <dialog ref={ref} className="modal" aria-label={title}>
       <div>
         <header>
           <h2>{title}</h2>

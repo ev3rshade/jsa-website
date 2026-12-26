@@ -1,9 +1,9 @@
 import type { Profile, User } from "./store.ts";
 
-// Straight from a form, so nothing is trusted yet.
-export type ProfileInput = Partial<Record<keyof Profile, unknown>>;
+// Straight from a form: strings, and unticked boxes are missing.
+export type ProfileInput = Partial<Record<keyof Profile, string>>;
 
-const text = (value: unknown) => String(value ?? "").trim();
+const text = (value?: string) => String(value ?? "").trim();
 
 // Checks what a member typed in Edit profile. Returns { error } to show, or { profile }.
 export function parseProfile({ displayName, strava, stravaPublic, instagram, instagramPublic }: ProfileInput) {

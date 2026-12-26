@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react", "nextjs", "jsx-a11y"],
+  "options": { "typeAware": true },
+  "categories": { "correctness": "error" },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    // node:test tracks its own test() promises.
+    "typescript/no-floating-promises": ["error", { "allowForKnownSafeCalls": [{ "from": "package", "name": "test", "package": "node:test" }] }],
+    // Our images are SVGs, QR data URLs and blobs, which next/image does not optimize.
+    "nextjs/no-img-element": "off",
+    // Wrongly rejects given-name, family-name and nickname, which are valid.
+    "jsx-a11y/autocomplete-valid": "off"
+  },
+  "ignorePatterns": ["agents"]
+}

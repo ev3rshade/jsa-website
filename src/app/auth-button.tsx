@@ -19,7 +19,12 @@ export function AuthButton() {
     if (signedIn) isOfficer().then(setOfficer, () => {});
   }, [signedIn]);
 
+  function closeMenu() {
+    menu.current!.open = false;
+  }
+
   async function signOut() {
+    closeMenu();
     setFailed(false);
     const { error } = await authClient.signOut().catch((error) => ({ error }));
     if (error) setFailed(true);
@@ -33,8 +38,8 @@ export function AuthButton() {
       {officer && <Link className="button outline small" href="/officer">Officer tools</Link>}
       <details ref={menu} className="menu">
         <summary aria-label="Account"><img src="/shiba.svg" alt="" /></summary>
-        <div onClick={() => { menu.current!.open = false; }}>
-          <Link href="/card">Profile</Link>
+        <div>
+          <Link href="/card" onClick={closeMenu}>Profile</Link>
           <button type="button" onClick={signOut}>Log out</button>
         </div>
       </details>

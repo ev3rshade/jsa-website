@@ -17,10 +17,10 @@ export function CopyLink({ url }: { url: string }) {
   return (
     <>
       <button className="button outline" onClick={copy}>Copy link</button>
-      <div role="status" style={{ overflowWrap: "anywhere" }}>
+      <output style={{ overflowWrap: "anywhere" }}>
         {result === "copied" && "Link copied!"}
         {result === "failed" && `Couldn't copy. Here's the link: ${url}`}
-      </div>
+      </output>
     </>
   );
 }

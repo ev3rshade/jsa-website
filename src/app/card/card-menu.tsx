@@ -50,7 +50,7 @@ export function CardMenu() {
       <Modal ref={dialog} title="Share card">
         <div className="stack">
           {image && <img className="share-preview" src={image.url} alt="Preview of your card, without your check-in QR code" />}
-          {!image && !error && <p role="status">Making your card…</p>}
+          {!image && !error && <p><output>Making your card…</output></p>}
           {error && <p role="alert">{error}</p>}
           {image?.canShare && <button className="button" onClick={share}>Share</button>}
           {image && !image.canShare && <a className="button" href={image.url} download={image.file.name}>Save image</a>}
