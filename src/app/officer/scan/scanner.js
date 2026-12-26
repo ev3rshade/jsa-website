@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
 import QrScanner from "qr-scanner";
-import { ConfirmStamp } from "../confirm-stamp";
+import { ConfirmStamp } from "@/components/confirm-stamp";
 
 const TOAST_MS = 2500;
 

@@ -5,7 +5,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { PGLiteSocketServer } from "@electric-sql/pglite-socket";
 
 const db = await PGlite.create();
-await db.exec(await readFile(new URL("../db/schema.sql", import.meta.url), "utf8"));
+await db.exec(await readFile(new URL("../../db/schema.sql", import.meta.url), "utf8"));
 const server = new PGLiteSocketServer({ db, port: 0, host: "127.0.0.1", maxConnections: 20 });
 await server.start();
 process.env.DATABASE_URL = `postgres://postgres@${server.getServerConn()}/postgres`;
