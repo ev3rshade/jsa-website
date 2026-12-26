@@ -32,7 +32,7 @@ export function JoinForm({ isNew, children }) {
         placeholder={isNew ? "Password (8+ characters)" : "Password"}
         aria-label={isNew ? "Password, at least 8 characters" : "Password"}
         autoComplete={isNew ? "new-password" : "current-password"}
-        minLength={8}
+        minLength={isNew ? 8 : undefined}
         maxLength={128}
         required
       />
