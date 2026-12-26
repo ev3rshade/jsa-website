@@ -6,7 +6,7 @@
     "build": "next build",
     "start": "next start",
     "test": "tsc --noEmit && node --test --experimental-test-isolation=none",
-    "lint": "oxlint && stylelint 'src/**/*.css' && ! grep -rnE '(ox|es)lint-disable' src lint next.config.ts"
+    "lint": "oxlint && stylelint 'src/**/*.css' && squawk db/*.sql && ! grep -nE -e '--|/\\*' db/*.sql && ! grep -rnE '(ox|es)lint-disable' src lint next.config.ts"
   },
   "dependencies": {
     "@pdf-lib/fontkit": "^1.1.1",
@@ -31,6 +31,7 @@
     "@types/react-dom": "^19.3.0",
     "oxlint": "^1.99.0",
     "oxlint-tsgolint": "^7.1.2000",
+    "squawk-cli": "^2.77.0",
     "stylelint": "^18.3.0",
     "stylelint-config-standard": "^41.1.0",
     "typescript": "^7.1.2"

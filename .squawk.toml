@@ -1,0 +1,8 @@
+pg_version = "17.0"
+excluded_rules = [
+  # pg returns bigint as a string, which would break the ids in src/lib/store.ts. A club won't reach 2 billion rows.
+  "prefer-bigint-over-int",
+  # These protect live tables. schema.sql runs once, on an empty database.
+  "require-lock-timeout",
+  "require-statement-timeout",
+]

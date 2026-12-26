@@ -1,4 +1,3 @@
--- Run once in Neon's SQL editor. The first five tables are Better Auth's (camelCase names are what it expects).
 begin;
 
 create table "users" (
@@ -9,7 +8,6 @@ create table "users" (
   "image" text,
   "createdAt" timestamptz not null default now(),
   "updatedAt" timestamptz not null default now(),
-  -- Club columns. Better Auth is not told about these, so sign-in requests cannot set them.
   "role" text not null default 'member' check ("role" in ('member', 'officer')),
   "status" text not null default 'active' check ("status" in ('active', 'alumni')),
   "duesPaidSemester" text,
@@ -18,7 +16,6 @@ create table "users" (
   "stravaPublic" boolean not null default false,
   "instagram" text,
   "instagramPublic" boolean not null default false,
-  -- Run ids of the stamps shown on the card, null where a slot is empty.
   "stampSlots" integer[] not null default '{null,null,null}',
   "checkinToken" text not null unique default replace(gen_random_uuid()::text, '-', '')
 );
@@ -69,7 +66,6 @@ create table "rateLimit" (
   "lastRequest" bigint not null
 );
 
--- Dates are Purdue wall-clock text (YYYY-MM-DD, YYYY-MM-DDTHH:MM), so no driver or server time zone can shift them.
 create table "runs" (
   "id" integer primary key generated always as identity,
   "date" text not null,
@@ -93,8 +89,6 @@ create table "checkins" (
   primary key ("userId", "runId")
 );
 
--- Signed for a date and activity, not a run, so members can sign before an officer starts it.
--- No cascade: deleting a member must not silently delete a signed waiver.
 create table "waivers" (
   "userId" text not null references "users" ("id"),
   "date" text not null,
