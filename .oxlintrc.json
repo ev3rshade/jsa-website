@@ -4,6 +4,9 @@
   "options": { "typeAware": true },
   "categories": { "correctness": "error" },
   "rules": {
+    "eqeqeq": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/switch-exhaustiveness-check": "error",
     "react/rules-of-hooks": "error",
     // node:test tracks its own test() promises.
     "typescript/no-floating-promises": ["error", { "allowForKnownSafeCalls": [{ "from": "package", "name": "test", "package": "node:test" }] }],
