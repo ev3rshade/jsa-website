@@ -45,7 +45,7 @@ export default async function Officer({ searchParams }) {
           <tbody>
             {users.map((user) => (
               <tr key={user.id}>
-                <td style={{ overflowWrap: "anywhere" }}>{user.name}<br /><small>{user.email}</small></td>
+                <td style={{ overflowWrap: "anywhere" }}><strong style={{ fontSize: "1.25rem" }}>{user.name}</strong><br />{user.email}</td>
                 <td>
                   <form action={updateMemberAction} className="row">
                     <input type="hidden" name="userId" value={user.id} />

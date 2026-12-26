@@ -14,7 +14,7 @@ export function ResetLink({ userId, name }) {
   if (!link) {
     return (
       <>
-        <button className="button outline" onClick={create} aria-label={`Reset password for ${name}`}>Reset password</button>
+        <button className="button outline small" style={{ marginTop: "0.75rem" }} onClick={create} aria-label={`Reset password for ${name}`}>Reset password</button>
         {failed && <p role="alert">Couldn't create a link. Please try again.</p>}
       </>
     );

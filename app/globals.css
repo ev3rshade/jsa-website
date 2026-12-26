@@ -98,6 +98,7 @@ body:has(.modal[open]) { overflow: hidden; }
 .toast { position: fixed; z-index: 4; top: 1rem; left: 1rem; right: 1rem; background: var(--fg); color: var(--bg); padding: 1rem; border-radius: 12px; text-align: center; font-weight: 700; }
 table { width: 100%; border-collapse: collapse; }
 td, th { text-align: left; padding: 0.5rem 0.25rem; border-bottom: 1px solid var(--fg); }
+#members td { padding-block: 1.25rem; }
 
 /* Potta One ships one weight; keep it at 400 so browsers do not fake-bold it. Last so it beats .button's font: inherit. */
 h1, h2, .topbar > a, .tabs a, .button { font-family: var(--font-display), var(--font-body), sans-serif; font-weight: 400; }
