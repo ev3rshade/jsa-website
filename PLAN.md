@@ -15,7 +15,7 @@ Purdue Japan Student Association Run Club. Used mostly on phones at runs.
 - **Club calendar**: events live in Neon. Officers add and delete them on the Calendar page; everyone else only sees them.
 
 ## Pages
-Every page has a top bar with the club name and a Log in / Log out button.
+Every page has a top bar with the club name and a Log in button, or a profile picture menu (Profile, Log out) when logged in.
 
 | Page | Login? | What it does |
 |---|---|---|

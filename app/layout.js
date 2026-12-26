@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CalendarDays, House, IdCard, Info, PersonStanding } from "lucide-react";
+import { CalendarDays, House, Info, PersonStanding } from "lucide-react";
 import { Potta_One, Zen_Maru_Gothic } from "next/font/google";
 import { AuthButton } from "./auth-button";
 import "./globals.css";
@@ -13,7 +13,6 @@ const body = Zen_Maru_Gothic({ weight: ["400", "700"], subsets: ["latin"], varia
 const TABS = [
   ["/", "Home", House],
   ["/calendar", "Calendar", CalendarDays],
-  ["/card", "My card", IdCard],
   ["/stretches", "Stretches", PersonStanding],
   ["/about", "About", Info],
 ];

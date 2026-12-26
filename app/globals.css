@@ -55,7 +55,11 @@ input, select { font: inherit; min-height: 44px; padding: 0 0.5rem; border: 2px 
 /* While open, the summary covers the page, so a tap anywhere else closes the menu. */
 .menu[open] summary::before { content: ""; position: fixed; inset: 0; z-index: 1; }
 .menu > div { position: absolute; right: 0; z-index: 2; min-width: 10rem; border-radius: 12px; overflow: hidden; background: var(--bg); color: var(--fg); }
-.menu button { width: 100%; min-height: 44px; padding: 0 1rem; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.menu button, .menu a { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0 1rem; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+/* White with a red edge, so it shows on both the red page and white cards. */
+.topbar .menu { align-self: center; margin: 0; }
+.topbar .menu summary img { width: 44px; height: 44px; border: 2px solid var(--fg); border-radius: 50%; }
+.topbar .menu > div { border: 2px solid var(--bg); background: var(--fg); color: var(--bg); }
 .share-preview { display: block; max-height: calc(100svh - 13rem); margin: 0 auto; border: 2px solid var(--fg); border-radius: 8px; }
 
 .modal { width: min(100% - 2rem, 448px); max-height: calc(100svh - 2rem); padding: 0; border: 2px solid var(--fg); border-radius: 16px; background: var(--bg); color: var(--fg); overscroll-behavior: contain; }
@@ -94,4 +98,4 @@ table { width: 100%; border-collapse: collapse; }
 td, th { text-align: left; padding: 0.5rem 0.25rem; border-bottom: 1px solid var(--fg); }
 
 /* Potta One ships one weight; keep it at 400 so browsers do not fake-bold it. Last so it beats .button's font: inherit. */
-h1, h2, .topbar a, .tabs a, .button { font-family: var(--font-display), var(--font-body), sans-serif; font-weight: 400; }
+h1, h2, .topbar > a, .tabs a, .button { font-family: var(--font-display), var(--font-body), sans-serif; font-weight: 400; }
