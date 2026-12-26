@@ -17,7 +17,8 @@ export default async function Home() {
         <img src="/shiba.svg" alt="" />
         <h1>JSA Run Club</h1>
         <p>Purdue Japan Student Association. Everyone runs, every pace welcome.</p>
-        <Link className="button" href="/join">Join the club</Link>
+        {/* Full load: /join redirects members to their card, and a redirect during a Link navigation crashes React's dev profiling. */}
+        <a className="button" href="/join">Join the club</a>
       </section>
       <section className="panel stack">
         <h2>Next run</h2>

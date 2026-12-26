@@ -17,7 +17,8 @@ export default async function Invite() {
         <ShareLink url={joinUrl} />
         <CopyLink url={joinUrl} />
       </div>
-      <Link className="button" href="/join">Join the club</Link>
+      {/* Full load: /join redirects members to their card, and a redirect during a Link navigation crashes React's dev profiling. */}
+      <a className="button" href="/join">Join the club</a>
       <Link className="button outline round" href="/" aria-label="Back" title="Back"><ArrowLeft size={26} aria-hidden="true" /></Link>
     </div>
   );
