@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { currentUser } from "@/lib/session";
 import { JoinForm } from "@/components/join-form";
+import { currentUser } from "@/lib/session";
 
 export default async function Login() {
   if (await currentUser()) redirect("/card");

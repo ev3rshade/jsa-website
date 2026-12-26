@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { authClient } from "@/lib/auth-client";
-import { isOfficer } from "./actions";
+import { isOfficerAction } from "./actions";
 
 export function AuthButton() {
   const menu = useRef<HTMLDetailsElement>(null);
@@ -15,7 +15,7 @@ export function AuthButton() {
   }, []);
 
   useEffect(() => {
-    if (signedIn) isOfficer().then(setOfficer, () => {});
+    if (signedIn) isOfficerAction().then(setOfficer, () => {});
   }, [signedIn]);
 
   function closeMenu() {

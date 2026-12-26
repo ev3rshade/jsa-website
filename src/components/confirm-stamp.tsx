@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { lookupMember, stampMember } from "@/app/actions";
+import { lookupMemberAction, stampMemberAction } from "@/app/actions";
 
 const MESSAGES = {
   stamped: "Stamped!",
@@ -11,15 +11,17 @@ const MESSAGES = {
 };
 
 export function ConfirmStamp({ token, onDone }: { token: string; onDone: (message: string) => void }) {
-  const [member, setMember] = useState<Awaited<ReturnType<typeof lookupMember>> | undefined>(undefined);
+  const [member, setMember] = useState<Awaited<ReturnType<typeof lookupMemberAction>> | undefined>(undefined);
   const [failed, setFailed] = useState(false);
+  const [pending, setPending] = useState(false);
 
   useEffect(() => {
-    lookupMember(token).then(setMember, () => setFailed(true));
+    lookupMemberAction(token).then(setMember, () => setFailed(true));
   }, [token]);
 
   async function confirm() {
-    onDone(await stampMember(token).then((result) => MESSAGES[result], () => "Couldn't stamp. Please scan again."));
+    setPending(true);
+    onDone(await stampMemberAction(token).then((result) => MESSAGES[result], () => "Couldn't stamp. Please scan again."));
   }
 
   if (failed) {
@@ -49,8 +51,8 @@ export function ConfirmStamp({ token, onDone }: { token: string; onDone: (messag
           <div>{member.status === "alumni" ? "Alumni" : "Active member"}</div>
         </div>
       </div>
-      <button className="button" style={{ background: "var(--bg)", color: "var(--fg)" }} onClick={confirm}>Stamp</button>
-      <button className="button" onClick={() => onDone("Skipped.")}>Cancel</button>
+      <button className="button" style={{ background: "var(--bg)", color: "var(--fg)" }} disabled={pending} onClick={confirm}>Stamp</button>
+      <button className="button" disabled={pending} onClick={() => onDone("Skipped.")}>Cancel</button>
     </div>
   );
 }

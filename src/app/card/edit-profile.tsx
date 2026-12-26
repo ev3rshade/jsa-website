@@ -38,7 +38,7 @@ export function EditProfile({ name, displayName, strava, stravaPublic, instagram
       </label>
       <label className="check"><input name="instagramPublic" type="checkbox" defaultChecked={instagramPublic} /> Show Instagram on my card</label>
       <p><small>What you show is also in the picture you get from Share card.</small></p>
-      {error && <p role="alert">{error}</p>}
+      {error && <p className="panel" role="alert">{error}</p>}
       <button className="button" disabled={pending}>Save</button>
       <Link className="button outline" href="/card">Cancel</Link>
     </form>

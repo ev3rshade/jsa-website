@@ -4,20 +4,22 @@ import { useState, type SubmitEvent } from "react";
 import { authClient } from "@/lib/auth-client";
 
 export function ResetForm({ token }: { token: string }) {
-  const [state, setState] = useState<{ pending?: boolean; done?: boolean; error?: string }>({});
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+  const [done, setDone] = useState(false);
 
   async function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const newPassword = new FormData(event.currentTarget).get("password") as string;
-    setState({ pending: true });
+    setPending(true);
+    setError(null);
     const { error } = await authClient.resetPassword({ newPassword, token }).catch(() => ({ error: {} as { code?: string; message?: string } }));
-    if (!error) return setState({ done: true });
-    setState({
-      error: error.code === "INVALID_TOKEN" ? "This link has expired or was already used. Ask an officer for a new one." : error.message || "Something went wrong. Please try again.",
-    });
+    if (!error) return setDone(true);
+    setError(error.code === "INVALID_TOKEN" ? "This link has expired or was already used. Ask an officer for a new one." : error.message || "Something went wrong. Please try again.");
+    setPending(false);
   }
 
-  if (state.done) {
+  if (done) {
     return (
       <>
         <p><output>Password changed. Log in with your new password.</output></p>
@@ -27,9 +29,12 @@ export function ResetForm({ token }: { token: string }) {
   }
   return (
     <form className="stack" onSubmit={submit}>
-      {state.error && <p className="panel" role="alert">{state.error}</p>}
-      <input name="password" type="password" placeholder="New password (8+ characters)" aria-label="New password, at least 8 characters" autoComplete="new-password" minLength={8} maxLength={128} required />
-      <button className="button" disabled={state.pending}>Save password</button>
+      <label className="stack">
+        New password (at least 8 characters)
+        <input name="password" type="password" autoComplete="new-password" minLength={8} maxLength={128} required />
+      </label>
+      {error && <p className="panel" role="alert">{error}</p>}
+      <button className="button" disabled={pending}>Save password</button>
     </form>
   );
 }

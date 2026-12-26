@@ -1,16 +1,14 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { addEvent, deleteEvent, finishRun, getTodaysActivity, getTodaysRun, getUser, getUserByToken, listUpcomingEvents, setRunDistance, setStampSlots, signWaiver, stamp, stampsFor, startRun, today, updateProfile, updateUser } from "@/lib/store";
-import type { ProfileInput } from "@/lib/profile";
-import type { User } from "@/lib/store";
 import { createResetToken } from "@/lib/auth";
+import { parseProfile, placeStamp, type ProfileInput } from "@/lib/profile";
 import { currentUser, requireOfficer, requireUser } from "@/lib/session";
 import { qrDataUrl, siteUrl } from "@/lib/site";
-import { parseProfile, placeStamp } from "@/lib/profile";
+import { addEvent, deleteEvent, finishRun, getTodaysActivity, getTodaysRun, getUser, getUserByToken, listUpcomingEvents, setRunDistance, setStampSlots, signWaiver, stamp, stampsFor, startRun, today, updateProfile, updateUser, type User } from "@/lib/store";
 import { sameName } from "@/lib/waiver-text";
 
-export async function isOfficer() {
+export async function isOfficerAction() {
   return (await currentUser())?.role === "officer";
 }
 
@@ -42,13 +40,13 @@ export async function setStampSlotAction({ slot, runId }: { slot: number; runId:
   revalidatePath("/card");
 }
 
-export async function lookupMember(token: string) {
+export async function lookupMemberAction(token: string) {
   await requireOfficer();
   const user = await getUserByToken(token);
   return user ? { name: user.name, status: user.status } : null;
 }
 
-export async function stampMember(token: string) {
+export async function stampMemberAction(token: string) {
   const officer = await requireOfficer();
   const user = await getUserByToken(token);
   if (!user) return "unknown";
@@ -110,7 +108,7 @@ export async function updateMemberAction(formData: FormData) {
   revalidatePath("/officer");
 }
 
-export async function createResetLink(userId: string) {
+export async function createResetLinkAction(userId: string) {
   await requireOfficer();
   const user = await getUser(userId);
   if (!user) throw new Error(`Unknown member: ${userId}`);

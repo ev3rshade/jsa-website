@@ -21,20 +21,32 @@ export function JoinForm({ isNew, children }: { isNew: boolean; children?: React
 
   return (
     <form className="stack" onSubmit={submit}>
-      {isNew && <input name="firstName" placeholder="First name" aria-label="First name" autoComplete="given-name" pattern=".*\S.*" title="Enter your first name" maxLength={39} required />}
-      {isNew && <input name="lastName" placeholder="Last name" aria-label="Last name" autoComplete="family-name" pattern=".*\S.*" title="Enter your last name" maxLength={40} required />}
-      <input name="email" type="email" placeholder="Email" aria-label="Email" autoComplete="email" required />
-      <input
-        name="password"
-        type="password"
-        placeholder={isNew ? "Password (8+ characters)" : "Password"}
-        aria-label={isNew ? "Password, at least 8 characters" : "Password"}
-        autoComplete={isNew ? "new-password" : "current-password"}
-        minLength={isNew ? 8 : undefined}
-        maxLength={128}
-        required
-      />
-      {isNew && <input name="confirmPassword" type="password" placeholder="Confirm password" aria-label="Confirm password" autoComplete="new-password" maxLength={128} required />}
+      {isNew && (
+        <>
+          <label className="stack">
+            First name
+            <input name="firstName" autoComplete="given-name" pattern=".*\S.*" title="Enter your first name" maxLength={39} required />
+          </label>
+          <label className="stack">
+            Last name
+            <input name="lastName" autoComplete="family-name" pattern=".*\S.*" title="Enter your last name" maxLength={40} required />
+          </label>
+        </>
+      )}
+      <label className="stack">
+        Email
+        <input name="email" type="email" autoComplete="email" required />
+      </label>
+      <label className="stack">
+        {isNew ? "Password (at least 8 characters)" : "Password"}
+        <input name="password" type="password" autoComplete={isNew ? "new-password" : "current-password"} minLength={isNew ? 8 : undefined} maxLength={128} required />
+      </label>
+      {isNew && (
+        <label className="stack">
+          Confirm password
+          <input name="confirmPassword" type="password" autoComplete="new-password" maxLength={128} required />
+        </label>
+      )}
       {children}
       {error && <p className="panel" role="alert">{error}</p>}
       <button className="button" disabled={pending}>{isNew ? "Register" : "Log in"}</button>

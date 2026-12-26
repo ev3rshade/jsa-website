@@ -27,9 +27,18 @@ export default async function Calendar() {
         <details>
           <summary className="button">Add event</summary>
           <form action={addEventAction} className="panel stack">
-            <input name="title" placeholder="Event title" aria-label="Event title" required />
-            <input name="startsAt" type="datetime-local" min={`${today()}T00:00`} aria-label="Event date and time" required />
-            <input name="place" placeholder="Meeting spot" aria-label="Meeting spot" required />
+            <label className="stack">
+              Event title
+              <input name="title" pattern=".*\S.*" title="Enter an event title" required />
+            </label>
+            <label className="stack">
+              Date and time
+              <input name="startsAt" type="datetime-local" min={`${today()}T00:00`} required />
+            </label>
+            <label className="stack">
+              Meeting spot
+              <input name="place" pattern=".*\S.*" title="Enter a meeting spot" required />
+            </label>
             <button className="button">Add to calendar</button>
           </form>
         </details>

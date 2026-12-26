@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { getTodaysActivity, hasSigned, stampsFor, totalMiles } from "@/lib/store";
-import { requireUser } from "@/lib/session";
 import { cardName, publicHandles, slotRuns } from "@/lib/profile";
+import { requireUser } from "@/lib/session";
 import { qrDataUrl, siteUrl } from "@/lib/site";
+import { getTodaysActivity, hasSigned, stampsFor, totalMiles } from "@/lib/store";
 import { CardMenu } from "./card-menu";
 import { EditProfile } from "./edit-profile";
 import { Stamp } from "./stamp";

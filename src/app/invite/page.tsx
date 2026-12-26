@@ -4,8 +4,6 @@ import { qrDataUrl, siteUrl } from "@/lib/site";
 import { CopyLink } from "./copy-link";
 import { ShareLink } from "./share-link";
 
-export const dynamic = "force-dynamic";
-
 export default async function Invite() {
   const joinUrl = await siteUrl("/join");
   return (

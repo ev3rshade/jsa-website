@@ -1,20 +1,23 @@
 "use client";
 import { useState } from "react";
-import { createResetLink } from "@/app/actions";
+import { createResetLinkAction } from "@/app/actions";
 
 export function ResetLink({ userId, name }: { userId: string; name: string }) {
   const [link, setLink] = useState<{ url: string; qr: string } | null>(null);
   const [failed, setFailed] = useState(false);
+  const [pending, setPending] = useState(false);
 
   async function create() {
+    setPending(true);
     setFailed(false);
-    await createResetLink(userId).then(setLink, () => setFailed(true));
+    await createResetLinkAction(userId).then(setLink, () => setFailed(true));
+    setPending(false);
   }
 
   if (!link) {
     return (
       <>
-        <button className="button outline small" style={{ marginTop: "0.75rem" }} onClick={create} aria-label={`Reset password for ${name}`}>Reset password</button>
+        <button className="button outline small" style={{ marginTop: "0.75rem" }} disabled={pending} onClick={create} aria-label={`Reset password for ${name}`}>Reset password</button>
         {failed && <p role="alert">Couldn't create a link. Please try again.</p>}
       </>
     );

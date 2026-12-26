@@ -1,9 +1,7 @@
+import { setDistanceAction, updateMemberAction } from "@/app/actions";
+import { requireOfficer } from "@/lib/session";
 import { listRuns, listUsers } from "@/lib/store";
 import { ResetLink } from "./reset-link";
-import { requireOfficer } from "@/lib/session";
-import { setDistanceAction, updateMemberAction } from "@/app/actions";
-
-export const dynamic = "force-dynamic";
 
 export default async function Officer({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const officer = await requireOfficer();
@@ -15,6 +13,7 @@ export default async function Officer({ searchParams }: { searchParams: Promise<
 
       <section className="panel">
         <h2>Runs</h2>
+        {runs.length === 0 && <p>No runs yet.</p>}
         <table>
           <tbody>
             {runs.map((run) => (
