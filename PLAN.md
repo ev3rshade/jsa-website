@@ -1,4 +1,4 @@
-# JSA Run Club Website Planning
+# Purdue JSA Run Club Website Planning
 
 Purdue Japan Student Association Run Club. Used mostly on phones at runs.
 
@@ -27,7 +27,7 @@ Every page has a top bar with the club name and a Log in button, or a profile pi
 | Join | no | Steps to register, and the form to create an account (first name, last name, email, password) |
 | Welcome | yes | Shown after registering: Instagram group chat, Strava club, and a button to the member card |
 | Log in | no | Log in with email and password, with a link to Join |
-| About JSA | no | Who we are, officers, socials |
+| About Purdue JSA | no | Who we are, officers, socials |
 | Officer: scanner | officer | In-app camera QR scanner for check-ins (details below) |
 | Officer: check-in | officer | Confirm screen for one scanned member (also opens from the phone camera app) |
 | Officer: members | officer | Search members, set active/alumni and officer role, create password reset links |

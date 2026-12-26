@@ -11,7 +11,7 @@ export function ShareLink({ url }) {
   async function share() {
     setFailed(false);
     try {
-      await navigator.share({ title: "Join JSA Run Club", url });
+      await navigator.share({ title: "Join Purdue JSA Run Club", url });
     } catch (error) {
       // AbortError means they closed the share sheet.
       if (error.name !== "AbortError") setFailed(true);

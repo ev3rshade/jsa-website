@@ -9,7 +9,7 @@ export default async function Join() {
     <div className="stack">
       <h1>Register for Run Club</h1>
       <Link href="/login">Already registered? Log in</Link>
-      <h2>Step 1: Become a JSA Member</h2>
+      <h2>Step 1: Become a Purdue JSA Member</h2>
       <p>Purchase our membership card for $10 at one of our events.</p>
       <h2>Step 2: Create an account</h2>
       <JoinForm isNew>

@@ -4,7 +4,7 @@ import { Potta_One, Zen_Maru_Gothic } from "next/font/google";
 import { AuthButton } from "./auth-button";
 import "./globals.css";
 
-export const metadata = { title: "JSA Run Club", description: "Purdue Japan Student Association Run Club" };
+export const metadata = { title: "Purdue JSA Run Club", description: "Purdue Japan Student Association Run Club" };
 export const viewport = { width: "device-width", initialScale: 1, themeColor: "#BC002D" };
 
 const display = Potta_One({ weight: "400", subsets: ["latin"], variable: "--font-display" });
@@ -22,7 +22,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
         <header className="topbar">
-          <Link href="/">JSA Run Club</Link>
+          <Link href="/">Purdue JSA Run Club</Link>
           <AuthButton />
         </header>
         <main>{children}</main>

@@ -27,7 +27,7 @@ export async function GET() {
     (
       <div style={{ ...column, width: "100%", height: "100%", padding: 60, background: RED, color: "#fff", fontFamily: "Potta One" }}>
         <div style={{ ...column, flex: 1, width: "100%", justifyContent: "space-between", padding: 60, borderRadius: 48, background: "#fff", color: RED }}>
-          <div style={{ display: "flex", fontSize: 48 }}>JSA Run Club</div>
+          <div style={{ display: "flex", fontSize: 48 }}>Purdue JSA Run Club</div>
           <img src={shiba} width={220} height={220} style={{ background: RED, borderRadius: 110 }} />
           <div style={{ display: "block", lineClamp: 3, maxWidth: 840, fontSize: name.length > 20 ? 56 : 76, lineHeight: 1.2, textAlign: "center", wordBreak: "break-word" }}>{name}</div>
           {handles.length > 0 && (
