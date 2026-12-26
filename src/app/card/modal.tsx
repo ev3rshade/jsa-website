@@ -2,8 +2,6 @@
 import { useEffect, type ReactNode, type RefObject } from "react";
 
 export function Modal({ ref, title, children }: { ref: RefObject<HTMLDialogElement | null>; title: string; children: ReactNode }) {
-  // The padding sits on the inner div, so a click on the dialog itself is a click on the backdrop.
-  // shortcut: replace with closedby="any" once Safari supports it.
   useEffect(() => {
     const dialog = ref.current!;
     const closeOnBackdrop = (event: MouseEvent) => {

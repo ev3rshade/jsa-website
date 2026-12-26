@@ -1,9 +1,7 @@
 export const SPONSOR = "Purdue Japan Student Association";
 
-// date is "YYYY-MM-DD".
 export const longDate = (date: string) => new Date(`${date}T00:00Z`).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
 
-// Word for word from page 2 of assets/waiver.pdf (RM29, February 2026), which is too small to read on a phone. Change both together.
 export const waiverText = ({ activity, date }: { activity: string; date: string }) => [
   `In consideration of permission granted by Purdue University allowing me to participate in the [${activity}] (the "Activity"), which will occur on [${longDate(date)}], which is sponsored by [${SPONSOR}], I (together with my parent or guardian, if I am under the age of eighteen (18)) represent, covenant and agree, on behalf of myself and my heirs, assigns, and any other person claiming by, under or through me, as follows:`,
   `1. I acknowledge that participating in the Activity involves certain risks (some of which I may not fully appreciate) and that injuries, death, property damage or other harm could occur to me or others. I accept and voluntarily incur and assume all risks of any injuries, damages, or harm that arise during or result from my participation in the Activity, including any associated travel, regardless of whether or not caused in whole or in part by the negligence or other fault of Purdue University, The Trustees of Purdue University, and/or its or their departments, trustees, affiliates, employees, officers, agents or insurers ("Released Parties").`,

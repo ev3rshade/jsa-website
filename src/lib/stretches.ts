@@ -4,7 +4,6 @@ type Section = {
   exercises: { name: string; reps: string; cue: string; slug?: string; alt?: string }[];
 };
 
-// From Coach Jay Johnson's videos, not the SAM PDFs.
 export const WARM_UP: { sections: Section[] } = {
   "sections": [
     {
@@ -77,7 +76,6 @@ export const WARM_UP: { sections: Section[] } = {
   ]
 };
 
-// Generated from stretches/DRAWINGS.md (names/reps from the SAM PDFs). Edit here from now on.
 export const ROUTINES: { phase: number; day: string; sections: Section[] }[] = [
   {
     "phase": 1,

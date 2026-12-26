@@ -25,13 +25,11 @@ export function CardMenu() {
     }
   }
 
-  // The image is already loaded here: iPhones refuse to share if there is a wait after the tap.
   async function share() {
     if (!image) return;
     try {
       await navigator.share({ files: [image.file] });
     } catch (error) {
-      // AbortError means they closed the share sheet.
       if ((error as Error).name === "AbortError") return;
       setImage({ ...image, canShare: false });
       setError("Couldn't open sharing. Save the image instead.");

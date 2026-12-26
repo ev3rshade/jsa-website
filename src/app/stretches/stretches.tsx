@@ -25,7 +25,6 @@ function Slider<T>({ label, options, value, onChange }: { label: string; options
   const isRight = value === right;
   return (
     <div className="slider">
-      {/* Label taps are a pointer shortcut; keyboard and screen readers use the button. */}
       <span aria-hidden="true" data-on={!isRight} onClick={() => onChange(left)}>{leftText}</span>
       <button type="button" aria-label={`${label}: ${isRight ? rightText : leftText}`} data-right={isRight} onClick={() => onChange(isRight ? left : right)} />
       <span aria-hidden="true" data-on={isRight} onClick={() => onChange(right)}>{rightText}</span>
@@ -61,7 +60,6 @@ export function Stretches() {
           )}
           {section.exercises.map((exercise, i) => (
             <article key={i} className="exercise">
-              {/* shortcut: placeholder frame until /public/stretches/<slug>.svg drawings exist (required for launch). */}
               {exercise.alt && <div className="figure">Drawing coming: {exercise.alt}</div>}
               <h3>{exercise.name}</h3>
               <div className="reps">× {exercise.reps}</div>

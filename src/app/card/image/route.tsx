@@ -13,7 +13,6 @@ const shiba = `data:image/svg+xml;base64,${await readFile(join(process.cwd(), "p
 const RED = "#BC002D";
 const column: CSSProperties = { display: "flex", flexDirection: "column", alignItems: "center" };
 
-// Posted publicly, so it leaves out the check-in QR and dues status.
 export async function GET() {
   const user = await currentUser();
   if (!user) return new Response("Sign in first", { status: 401 });
@@ -59,7 +58,6 @@ export async function GET() {
       width: 1080,
       height: 1350,
       fonts: [{ name: "Potta One", data: font, weight: 400, style: "normal" }],
-      // ImageResponse is publicly cached by default, which would hand one member's card to another.
       headers: { "Cache-Control": "private, no-store" },
     },
   );

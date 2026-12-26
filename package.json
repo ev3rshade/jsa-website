@@ -6,7 +6,7 @@
     "build": "next build",
     "start": "next start",
     "test": "tsc --noEmit && node --test --experimental-test-isolation=none",
-    "lint": "oxlint && ! grep -rnE '(ox|es)lint-disable' src"
+    "lint": "oxlint && ! grep -rnE '(ox|es)lint-disable' src lint next.config.ts"
   },
   "dependencies": {
     "@pdf-lib/fontkit": "^1.1.1",

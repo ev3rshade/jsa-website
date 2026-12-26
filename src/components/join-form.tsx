@@ -14,7 +14,6 @@ export function JoinForm({ isNew, children }: { isNew: boolean; children?: React
     setError(null);
     const request = isNew ? authClient.signUp.email({ name: `${firstName.trim()} ${lastName.trim()}`, email, password }) : authClient.signIn.email({ email, password });
     const { error } = await request.catch(() => ({ error: {} as { message?: string } }));
-    // Full load, so no signed-out page is reused from the router cache.
     if (!error) return window.location.assign(isNew ? "/welcome" : "/card");
     setError(error.message || "Something went wrong. Please try again.");
     setPending(false);
@@ -22,7 +21,6 @@ export function JoinForm({ isNew, children }: { isNew: boolean; children?: React
 
   return (
     <form className="stack" onSubmit={submit}>
-      {/* Saved as one name, which the database limits to 80 characters. */}
       {isNew && <input name="firstName" placeholder="First name" aria-label="First name" autoComplete="given-name" pattern=".*\S.*" title="Enter your first name" maxLength={39} required />}
       {isNew && <input name="lastName" placeholder="Last name" aria-label="Last name" autoComplete="family-name" pattern=".*\S.*" title="Enter your last name" maxLength={40} required />}
       <input name="email" type="email" placeholder="Email" aria-label="Email" autoComplete="email" required />

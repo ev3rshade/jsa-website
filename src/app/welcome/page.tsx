@@ -2,7 +2,6 @@ import Link from "next/link";
 import { requireUser } from "@/lib/session";
 import { INSTAGRAM_URL, STRAVA_URL } from "@/lib/site";
 
-// Shown once, right after registering.
 export default async function Welcome() {
   await requireUser();
   return (

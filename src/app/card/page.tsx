@@ -37,7 +37,6 @@ export default async function Card({ searchParams }: { searchParams: Promise<Rec
             <div>{user.duesPaidSemester ? `Dues paid · ${user.duesPaidSemester}` : "Dues not paid"}</div>
             {publicHandles(user).map((handle) => <div key={handle} style={{ overflowWrap: "anywhere" }}>{handle}</div>)}
           </div>
-          {/* The key drops the menu's saved share picture when the stamps on it change. */}
           <CardMenu key={user.stampSlots.join()} />
         </div>
         <div><strong className="miles">{totalMiles(stamps).toFixed(1)} mi</strong> club mileage · {stamps.length} runs</div>

@@ -1,4 +1,3 @@
-// Real Postgres in-process, so tests need no database server. Load db.ts and its users with await import() after this: static siblings do not wait for it.
 import { readFile } from "node:fs/promises";
 import { after } from "node:test";
 import { PGlite } from "@electric-sql/pglite";

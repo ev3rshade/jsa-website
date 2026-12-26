@@ -1,7 +1,6 @@
 import type { QueryResultRow } from "pg";
 import { pool } from "./db.ts";
 
-// Row types match db/schema.sql. Change both together.
 export type User = {
   id: string;
   name: string;
@@ -29,10 +28,8 @@ export type SignedWaiver = Waiver & Pick<User, "name">;
 
 const rows = async <T extends QueryResultRow>(sql: string, params?: unknown[]) => (await pool.query<T>(sql, params)).rows;
 
-// Purdue's date, not UTC's, which rolls over during evening runs. en-CA formats as YYYY-MM-DD.
 export const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Indiana/Indianapolis" });
 
-// Matches name or email. Empty search lists everyone.
 export const listUsers = (search = "") =>
   rows<User>(`select * from "users" where strpos(lower("name" || ' ' || "email"), lower($1)) > 0 order by "name", "id"`, [search]);
 export const getUser = async (id: string): Promise<User | undefined> => (await rows<User>(`select * from "users" where "id" = $1`, [id]))[0];
@@ -47,11 +44,8 @@ export const updateProfile = (id: string, { displayName, strava, stravaPublic, i
 export const setStampSlots = (id: string, slots: User["stampSlots"]) => pool.query(`update "users" set "stampSlots" = $2 where "id" = $1`, [id, slots]);
 
 export const listRuns = () => rows<Run>(`select * from "runs" order by "date" desc, "id" desc`);
-// A finished run stops taking check-ins; officers can reopen it or start another the same day.
 export const getTodaysRun = async (): Promise<Run | undefined> => (await rows<Run>(`select * from "runs" where "date" = $1 and not "finished" order by "id" limit 1`, [today()]))[0];
 
-// Reopens today's run of the same title, so starting an event again does not list it twice.
-// shortcut: same-titled events on one day share a run, store the event id on runs if the club needs both.
 export async function startRun(title: string) {
   const params = [today(), title];
   const [reopened] = await rows<Run>(
@@ -65,7 +59,6 @@ export const finishRun = (runId: number) => pool.query(`update "runs" set "finis
 
 export const setRunDistance = (runId: number, distanceMi: number) => pool.query(`update "runs" set "distanceMi" = $2 where "id" = $1`, [runId, distanceMi]);
 
-// startsAt is Purdue wall-clock time, "YYYY-MM-DDTHH:MM". Events stay listed through the end of their day.
 export const listUpcomingEvents = () => rows<ClubEvent>(`select * from "events" where "startsAt" >= $1 order by "startsAt" desc`, [today()]);
 
 export const addEvent = async ({ startsAt, title, place }: Omit<ClubEvent, "id">) =>
@@ -73,11 +66,9 @@ export const addEvent = async ({ startsAt, title, place }: Omit<ClubEvent, "id">
 
 export const deleteEvent = (id: number) => pool.query(`delete from "events" where "id" = $1`, [id]);
 
-// Returns "stamped", "already", "no-run" or "no-waiver".
 export async function stamp(userId: string, officerId: string | null) {
   const run = await getTodaysRun();
   if (!run) return "no-run";
-  // Checked here too, because an old screenshot of a QR still scans.
   if (!(await hasSigned(userId, run.title))) return "no-waiver";
   const { rowCount } = await pool.query(
     `insert into "checkins" ("userId", "runId", "checkedBy") values ($1, $2, $3) on conflict do nothing`,
@@ -86,7 +77,6 @@ export async function stamp(userId: string, officerId: string | null) {
   return rowCount ? "stamped" : "already";
 }
 
-// What members sign for today: the open run, or else the next event an officer has not finished yet.
 export async function getTodaysActivity(): Promise<string | undefined> {
   const run = await getTodaysRun();
   if (run) return run.title;
@@ -102,7 +92,6 @@ export async function getTodaysActivity(): Promise<string | undefined> {
 export const hasSigned = async (userId: string, activity: string) =>
   (await rows(`select 1 from "waivers" where "userId" = $1 and "date" = $2 and "activity" = $3`, [userId, today(), activity])).length > 0;
 
-// Signing twice keeps the first signature.
 export const signWaiver = (userId: string, { activity, date, signature, guardian }: Omit<Waiver, "userId" | "signedAt">) =>
   pool.query(
     `insert into "waivers" ("userId", "date", "activity", "signature", "guardian") values ($1, $2, $3, $4, $5) on conflict do nothing`,

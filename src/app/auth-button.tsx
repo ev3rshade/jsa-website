@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { isOfficer } from "./actions";
 
-// Checks the session in the browser, so static pages stay static and load without the database.
 export function AuthButton() {
   const menu = useRef<HTMLDetailsElement>(null);
   const [signedIn, setSignedIn] = useState<boolean | null>(null);

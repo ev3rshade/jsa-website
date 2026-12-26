@@ -4,7 +4,6 @@ import { notFound, redirect } from "next/navigation";
 import { auth } from "./auth";
 import { getUser } from "./store";
 
-// Reads the user row each request, so a role change applies immediately.
 export const currentUser = cache(async () => {
   const session = await auth.api.getSession({ headers: await headers() });
   return session ? getUser(session.user.id) : undefined;

@@ -6,7 +6,6 @@ export function CopyLink({ url }: { url: string }) {
 
   async function copy() {
     try {
-      // The clipboard is missing on plain http, such as a phone opening the dev server.
       await navigator.clipboard.writeText(url);
       setResult("copied");
     } catch {

@@ -7,8 +7,6 @@ import type { SignedWaiver } from "./store.ts";
 
 const asset = (name: string) => readFile(join(process.cwd(), "assets", name));
 
-// Blanks on page 2 of assets/waiver.pdf, in points from the bottom left. Page 1 is Purdue's checklist for organizers.
-// shortcut: signed waivers are redrawn on the current form, store a form version with each one if Purdue changes it.
 const BLANKS = {
   activity: { x: 59, y: 705, width: 118 },
   date: { x: 349, y: 705, width: 117 },
@@ -23,7 +21,6 @@ const BLANKS = {
   stamp: { x: 54, y: 40, width: 500 },
 };
 
-// One page per signed waiver.
 export async function buildWaivers(waivers: Omit<SignedWaiver, "userId">[]) {
   const pdf = await PDFDocument.create();
   pdf.registerFontkit(fontkit);
@@ -34,8 +31,6 @@ export async function buildWaivers(waivers: Omit<SignedWaiver, "userId">[]) {
   };
   const fonts = [await pdf.embedFont(StandardFonts.Helvetica)];
   const typed = waivers.flatMap(({ activity, name, signature, guardian }) => [activity, name, signature, guardian ?? ""]);
-  // Helvetica has no Japanese, so those names use the site's font. It adds 2.7 MB, so only when needed.
-  // Not { subset: true }: that drops the Japanese letters from the page.
   if (!covers(fonts[0], typed.join("").normalize("NFC"))) fonts.push(await pdf.embedFont(await asset("PottaOne-Regular.ttf")));
 
   for (const { activity, date, name, signature, guardian, signedAt } of waivers) {
@@ -53,7 +48,6 @@ export async function buildWaivers(waivers: Omit<SignedWaiver, "userId">[]) {
     for (const [blank, value] of Object.entries(values)) {
       const { x, y, width } = BLANKS[blank as keyof typeof BLANKS];
       const text = value.normalize("NFC");
-      // Letters no font has (Korean, some Chinese) print as "?"; the database keeps the real name.
       const font = fonts.find((font) => covers(font, text)) ?? fonts.at(-1)!;
       const known = covers(font, text) ? text : Array.from(text).map((c) => (covers(font, c) ? c : "?")).join("");
       page.drawText(known, { x, y, font, size: Math.min(10, width / font.widthOfTextAtSize(known, 1)) });

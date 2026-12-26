@@ -1,9 +1,11 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "unicorn", "oxc", "react", "nextjs", "jsx-a11y"],
+  "jsPlugins": ["./lint/no-comments.ts"],
   "options": { "typeAware": true },
   "categories": { "correctness": "error" },
   "rules": {
+    "club/no-comments": "error",
     "eqeqeq": "error",
     "typescript/no-explicit-any": "error",
     "typescript/switch-exhaustiveness-check": "error",

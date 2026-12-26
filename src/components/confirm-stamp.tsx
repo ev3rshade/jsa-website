@@ -10,7 +10,6 @@ const MESSAGES = {
   unknown: "Unknown member QR.",
 };
 
-// Shows who the QR belongs to so the officer can check the name before stamping.
 export function ConfirmStamp({ token, onDone }: { token: string; onDone: (message: string) => void }) {
   const [member, setMember] = useState<Awaited<ReturnType<typeof lookupMember>> | undefined>(undefined);
   const [failed, setFailed] = useState(false);

@@ -6,7 +6,6 @@ const neverChanges = () => () => {};
 export function ShareLink({ url }: { url: string }) {
   const [failed, setFailed] = useState(false);
 
-  // Only the browser knows, so the server renders no button. Missing on plain http and some desktop browsers.
   const canShare = useSyncExternalStore(neverChanges, () => "share" in navigator, () => false);
 
   async function share() {
@@ -14,7 +13,6 @@ export function ShareLink({ url }: { url: string }) {
     try {
       await navigator.share({ title: "Join Purdue JSA Run Club", url });
     } catch (error) {
-      // AbortError means they closed the share sheet.
       if ((error as Error).name !== "AbortError") setFailed(true);
     }
   }
