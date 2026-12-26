@@ -19,7 +19,7 @@ Every page has a top bar with the club name and a Log in / Log out button.
 
 | Page | Login? | What it does |
 |---|---|---|
-| Homepage | no | Mascot hero, next run (from the calendar), Join button, Instagram link |
+| Homepage | no | Mascot hero, next run (from the calendar), Join button |
 | Calendar | no | Upcoming events as tile cards, latest first |
 | Member card | yes | Digital ID: name, status, stamp collection, club mileage, check-in QR (details below) |
 | Stretches | no | Rebuilt SAM routines as mobile web pages (details below) |

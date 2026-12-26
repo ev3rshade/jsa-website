@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatEventTime, INSTAGRAM_URL } from "@/lib/site";
+import { formatEventTime } from "@/lib/site";
 import { listUpcomingEvents } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -35,7 +35,6 @@ export default async function Home() {
       <section className="panel stack">
         <h2>Bring a friend</h2>
         <Link className="button outline" href="/invite">Show invitation card</Link>
-        <a className="button outline" href={INSTAGRAM_URL}>Instagram</a>
       </section>
     </>
   );
