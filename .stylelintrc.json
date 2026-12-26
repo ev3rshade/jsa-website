@@ -1,0 +1,8 @@
+{
+  "extends": "stylelint-config-standard",
+  "ignoreDisables": true,
+  "rules": {
+    "comment-word-disallowed-list": [["/^/"], { "message": "Comments are not allowed." }],
+    "no-descending-specificity": null
+  }
+}

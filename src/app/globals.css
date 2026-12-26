@@ -1,5 +1,3 @@
-/* Two-color palette. #BC002D on white and white on #BC002D both pass WCAG AA (6.6:1). */
-/* Roles: page is red, ink is white. --red/--white stay fixed for art and QR that need exact colors. */
 :root { --red: #BC002D; --white: #fff; --bg: var(--red); --fg: var(--white); }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: var(--font-body), system-ui, sans-serif; background: var(--bg); color: var(--fg); }
@@ -32,17 +30,14 @@ input, select { font: inherit; min-height: 44px; padding: 0 0.5rem; border: 2px 
 
 .card { background: var(--fg); color: var(--bg); border-radius: 16px; padding: 1.25rem; }
 .card .who { display: flex; gap: 1rem; align-items: center; }
-/* Swaps the two colors, for forms and stamps that sit on a white card. */
 .on-white { --fg: var(--red); --bg: var(--white); }
 .events { list-style: none; padding: 0; }
 .events time { font-weight: 700; }
 .avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; overflow: hidden; flex: none; }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
-/* QR stays white for scanner contrast. */
 .qr { background: var(--white); border-radius: 12px; padding: 0.75rem; display: grid; place-items: center; margin-top: 1rem; }
 .qr img { width: 220px; height: 220px; image-rendering: pixelated; }
 
-/* Fills the screen between the bars: 58px is the top bar and 6rem is main's padding. The QR takes the height left over. */
 .member { min-height: min(100svh - 58px - 6rem - env(safe-area-inset-bottom), 44rem); display: flex; flex-direction: column; gap: 0.75rem; }
 .member .card { flex: 1; display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem; }
 .member .who { gap: 0.75rem; }
@@ -55,19 +50,17 @@ input, select { font: inherit; min-height: 44px; padding: 0 0.5rem; border: 2px 
 .menu { position: relative; align-self: flex-start; margin: -0.5rem -0.5rem 0 auto; }
 .menu summary { width: 44px; height: 44px; display: grid; place-items: center; list-style: none; cursor: pointer; }
 .menu summary::-webkit-details-marker { display: none; }
-/* While open, the summary covers the page, so a tap anywhere else closes the menu. */
 .menu[open] summary::before { content: ""; position: fixed; inset: 0; z-index: 1; }
 .menu > div { position: absolute; right: 0; z-index: 2; min-width: 10rem; border-radius: 12px; overflow: hidden; background: var(--bg); color: var(--fg); }
 .menu button, .menu a { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0 1rem; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
 .topbar .button.small { margin: 0 0.5rem 0 auto; white-space: nowrap; }
-/* White with a red edge, so it shows on both the red page and white cards. */
 .topbar .menu { align-self: center; margin: 0; }
 .topbar .menu summary img { width: 44px; height: 44px; border: 2px solid var(--fg); border-radius: 50%; }
 .topbar .menu > div { border: 2px solid var(--bg); background: var(--fg); color: var(--bg); }
 .share-preview { display: block; max-height: calc(100svh - 13rem); margin: 0 auto; border: 2px solid var(--fg); border-radius: 8px; }
 
 .modal { width: min(100% - 2rem, 448px); max-height: calc(100svh - 2rem); padding: 0; border: 2px solid var(--fg); border-radius: 16px; background: var(--bg); color: var(--fg); overscroll-behavior: contain; }
-.modal::backdrop { background: rgb(0 0 0 / 0.6); }
+.modal::backdrop { background: rgb(0 0 0 / 60%); }
 .modal > div { padding: 0 1rem 1rem; }
 .modal header { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.75rem 0; background: var(--bg); }
 .modal .stamp { padding: 0.25rem; }
@@ -78,7 +71,6 @@ body:has(.modal[open]) { overflow: hidden; }
 .stamp { aspect-ratio: 1; border: 3px dashed var(--fg); border-radius: 50%; display: grid; place-items: center; text-align: center; font-size: 0.7rem; padding: 0.5rem; }
 .stamp img { width: 40px; filter: none; }
 button.stamp { width: 100%; background: none; color: inherit; font-family: inherit; cursor: pointer; }
-/* One row. 15.5rem is the three stamps plus the page's margins; under a quarter of the rest per gap leaves more at each edge. */
 .slots { display: flex; justify-content: center; gap: min((100vw - 15.5rem) * 0.23, 3.3rem); }
 .slots .stamp { flex: 0 1 4.5rem; min-width: 0; padding: 0.125rem; font-size: 0.65rem; line-height: 1.2; }
 .slots .stamp img { width: 20px; }
@@ -97,6 +89,7 @@ button.stamp { width: 100%; background: none; color: inherit; font-family: inher
 .slider button { position: relative; height: 44px; padding: 0; border: 0; cursor: pointer; background: linear-gradient(var(--fg), var(--fg)) center / 100% 2px no-repeat; }
 .slider button::before { content: ""; position: absolute; top: 10px; left: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--fg); transition: left 0.2s ease; }
 .slider button[data-right="true"]::before { left: calc(100% - 24px); }
+
 @media (prefers-reduced-motion: reduce) { .slider button::before { transition: none; } }
 
 .exercise { border-bottom: 2px solid var(--fg); padding: 1rem 0; }
@@ -110,5 +103,4 @@ table { width: 100%; border-collapse: collapse; }
 td, th { text-align: left; padding: 0.5rem 0.25rem; border-bottom: 1px solid var(--fg); }
 #members td { padding-block: 1.25rem; }
 
-/* Potta One ships one weight; keep it at 400 so browsers do not fake-bold it. Last so it beats .button's font: inherit. */
 h1, h2, .topbar > a, .tabs a, .button { font-family: var(--font-display), var(--font-body), sans-serif; font-weight: 400; }
