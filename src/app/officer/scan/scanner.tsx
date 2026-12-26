@@ -14,6 +14,8 @@ export function Scanner() {
   const [toast, setToast] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const showCameraError = (err: unknown) => setError(`Camera unavailable: ${String(err)}`);
+
   useEffect(() => {
     const scanner = new QrScanner(
       videoRef.current!,
@@ -26,7 +28,7 @@ export function Scanner() {
       { highlightScanRegion: true, returnDetailedScanResult: true },
     );
     scannerRef.current = scanner;
-    scanner.start().catch((err) => setError(`Camera unavailable: ${err}`));
+    scanner.start().catch(showCameraError);
     return () => scanner.destroy();
   }, []);
 
@@ -34,7 +36,7 @@ export function Scanner() {
     setToken(null);
     setToast(message);
     setTimeout(() => setToast(null), TOAST_MS);
-    scannerRef.current!.start();
+    scannerRef.current!.start().catch(showCameraError);
   }
 
   return (
