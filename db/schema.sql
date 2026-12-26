@@ -86,4 +86,16 @@ create table "checkins" (
   primary key ("userId", "runId")
 );
 
+-- Signed for a date and activity, not a run, so members can sign before an officer starts it.
+-- No cascade: deleting a member must not silently delete a signed waiver.
+create table "waivers" (
+  "userId" text not null references "users" ("id"),
+  "date" text not null,
+  "activity" text not null,
+  "signature" text not null,
+  "guardian" text,
+  "signedAt" timestamptz not null default now(),
+  primary key ("userId", "date", "activity")
+);
+
 commit;

@@ -6,6 +6,7 @@ const MESSAGES = {
   stamped: "Stamped!",
   already: "Already stamped for today's run.",
   "no-run": "No run started today. Start one from today's event on the Calendar.",
+  "no-waiver": "Waiver not signed. Ask them to open their card and sign it, then scan again.",
   unknown: "Unknown member QR.",
 };
 

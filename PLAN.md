@@ -42,7 +42,7 @@ Every page has a top bar with the club name and a Log in button, or a profile pi
 ## Check-in flow (officer scans member)
 1. An officer taps "Start run" on today's calendar event. This creates a `runs` row with the event's title and opens the scanner. Starting the same event again that day reopens its run.
    - Mileage is logged by hand: the officer enters or fixes the run's `distance_mi` afterwards, and everyone checked in gets it automatically.
-2. The member opens their card and shows the QR.
+2. The member opens their card and signs the day's waiver (`/waiver`): they type their name, and a parent or guardian does too if they are under 18. Only then does the card show the QR, and the server refuses to stamp anyone who has not signed.
 3. The officer scans it on the **officer scanner page** (`/officer/scan`), which opens the camera in the browser. It stays open for back-to-back scans and shows a toast after each one.
    - The browser library (e.g. `qr-scanner`) is needed because iOS Safari has no built-in `BarcodeDetector`. The camera needs HTTPS, which Vercel provides.
    - Fallback: the phone's built-in camera app also works, because the QR is a `/checkin/<token>` URL that opens the same confirm screen.
