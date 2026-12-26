@@ -1,4 +1,4 @@
-import { INSTAGRAM_URL } from "@/lib/site";
+import { INSTAGRAM_URL, STRAVA_URL } from "@/lib/site";
 
 export default function About() {
   return (
@@ -8,6 +8,7 @@ export default function About() {
       <h2>Officers</h2>
       <p>Coming soon.</p>
       <a className="button outline" href={INSTAGRAM_URL}>Follow us on Instagram</a>
+      <a className="button outline" href={STRAVA_URL}>Join our Strava Club</a>
     </div>
   );
 }
