@@ -15,7 +15,7 @@ export function JoinForm({ isNew, children }) {
     const request = isNew ? authClient.signUp.email({ name: name.trim(), email, password }) : authClient.signIn.email({ email, password });
     const { error } = await request.catch(() => ({ error: {} }));
     // Full load, so no signed-out page is reused from the router cache.
-    if (!error) return window.location.assign("/card");
+    if (!error) return window.location.assign(isNew ? "/welcome" : "/card");
     setError(error.message || "Something went wrong. Please try again.");
     setPending(false);
   }
