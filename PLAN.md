@@ -24,7 +24,8 @@ Every page has a top bar with the club name and a Log in / Log out button.
 | Member card | yes | Digital ID: name, status, stamp collection, club mileage, check-in QR (details below) |
 | Stretches | no | Rebuilt SAM routines as mobile web pages (details below) |
 | Invitation card | no | Big QR pointing to `/join` (the sign-up page) with Share and Copy link buttons, for officers to show at runs and tabling |
-| Join / sign-in | no | Create an account (name, email, password) or sign in |
+| Join | no | Steps to register, and the form to create an account (name, email, password) |
+| Log in | no | Log in with email and password, with a link to Join |
 | About JSA | no | Who we are, officers, socials |
 | Officer: scanner | officer | In-app camera QR scanner for check-ins (details below) |
 | Officer: check-in | officer | Confirm screen for one scanned member (also opens from the phone camera app) |

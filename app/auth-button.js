@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 
@@ -19,8 +20,7 @@ export function AuthButton() {
   }
 
   if (signedIn === null) return null;
-  // Full load, so the form opens on sign in even from the join page.
-  if (!signedIn) return <a className="button" href="/join?signin">Log in</a>;
+  if (!signedIn) return <Link className="button" href="/login">Log in</Link>;
   return (
     <>
       <button className="button" onClick={signOut}>Log out</button>

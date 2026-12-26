@@ -19,8 +19,8 @@ export function ResetForm({ token }) {
   if (state.done) {
     return (
       <>
-        <p role="status">Password changed. Sign in with your new password.</p>
-        <a className="button" href="/join">Sign in</a>
+        <p role="status">Password changed. Log in with your new password.</p>
+        <a className="button" href="/login">Log in</a>
       </>
     );
   }
