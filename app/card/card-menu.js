@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { Ellipsis } from "lucide-react";
 import { Modal } from "./modal";
@@ -41,6 +42,7 @@ export function CardMenu() {
       <details ref={menu} className="menu">
         <summary aria-label="Card options"><Ellipsis size={26} aria-hidden="true" /></summary>
         <div>
+          <Link href="/card?edit">Edit profile</Link>
           <button type="button" onClick={openShare}>Share card</button>
         </div>
       </details>

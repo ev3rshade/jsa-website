@@ -1,12 +1,24 @@
 import Link from "next/link";
 import { getTodaysActivity, hasSigned, stampsFor, totalMiles } from "@/lib/store";
 import { requireUser } from "@/lib/session";
+import { cardName, publicHandles } from "@/lib/profile";
 import { qrDataUrl, siteUrl } from "@/lib/site";
 import { CardMenu } from "./card-menu";
+import { EditProfile } from "./edit-profile";
 import { StampsDialog } from "./stamps-dialog";
 
-export default async function Card() {
+export default async function Card({ searchParams }) {
   const user = await requireUser();
+  if ("edit" in (await searchParams)) {
+    const { name, displayName, strava, stravaPublic, instagram, instagramPublic } = user;
+    return (
+      <div className="member">
+        <section className="card">
+          <EditProfile {...{ name, displayName, strava, stravaPublic, instagram, instagramPublic }} />
+        </section>
+      </div>
+    );
+  }
   const stamps = await stampsFor(user.id);
   const activity = await getTodaysActivity();
   const signed = Boolean(activity) && (await hasSigned(user.id, activity));
@@ -18,9 +30,10 @@ export default async function Card() {
         <div className="who">
           <div className="avatar"><img src="/shiba.svg" alt="" style={{ background: "var(--red)" }} /></div>
           <div>
-            <h1>{user.name}</h1>
+            <h1>{cardName(user)}</h1>
             <div>{user.status === "alumni" ? "Alumni" : "Active member"}</div>
             <div>{user.duesPaidSemester ? `Dues paid · ${user.duesPaidSemester}` : "Dues not paid"}</div>
+            {publicHandles(user).map((handle) => <div key={handle} style={{ overflowWrap: "anywhere" }}>{handle}</div>)}
           </div>
           <CardMenu />
         </div>

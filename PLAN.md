@@ -36,7 +36,8 @@ Every page has a top bar with the club name and a Log in button, or a profile pi
 - Name, membership status (active/alumni, semester, dues paid).
 - **Stamp collection (badges)**: every club run attended adds a stamp to an ever-growing collection grid. It opens in a pop-up from the card's "See stamps" button. No card size, no filling up, no resets. Each run can have its own stamp art; otherwise it uses the default Shiba stamp.
 - **Club mileage**: the total of `distance_mi` across every run the member checked in to. One SQL sum, no stored total.
-- **Share card**: the ⋯ menu makes a 4:5 picture (`/card/image`) with full name, mileage and the 3 latest stamps, and opens the phone's share sheet. It never includes the check-in QR or dues status.
+- **Share card**: the ⋯ menu makes a 4:5 picture (`/card/image`) with the display name, public handles, mileage and the 3 latest stamps, and opens the phone's share sheet. It never includes the check-in QR or dues status.
+- **Edit profile**: the ⋯ menu turns the card into a form for a display name, Strava name and Instagram handle. Strava and Instagram each show on the card and the shared picture only if the member turns them on. Officers, check-ins and waivers always use the registered name.
 - **Check-in QR**: encodes `https://<site>/checkin/<member's random token>`.
 
 ## Check-in flow (officer scans member)
@@ -64,7 +65,7 @@ Every page has a top bar with the club name and a Log in button, or a profile pi
 
 ## Data model (Neon)
 - Tables are in `db/schema.sql`, with camelCase column names. Better Auth's are `users`, `account`, `session`, `verification` and `rateLimit`.
-- `users` extra columns: `role` (member | officer), `status` (active | alumni), `dues_paid_semester`, `checkin_token` (random, unique).
+- `users` extra columns: `role` (member | officer), `status` (active | alumni), `dues_paid_semester`, `checkin_token` (random, unique), `display_name`, `strava`, `strava_public`, `instagram`, `instagram_public`.
 - `runs`: `id`, `date`, `title`, `distance_mi` (nullable until logged), `stamp_image_url` (nullable), `created_by`
 - `events`: `id`, `starts_at` (Purdue wall-clock time, no zone), `title`, `place`
 - `checkins`: `user_id`, `run_id`, `checked_by`, `created_at`, unique `(user_id, run_id)`

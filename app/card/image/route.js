@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { cardName, publicHandles } from "@/lib/profile";
 import { currentUser } from "@/lib/session";
 import { siteUrl } from "@/lib/site";
 import { stampsFor, totalMiles } from "@/lib/store";
@@ -16,6 +17,8 @@ export async function GET() {
   const user = await currentUser();
   if (!user) return new Response("Sign in first", { status: 401 });
   const stamps = await stampsFor(user.id);
+  const name = cardName(user);
+  const handles = publicHandles(user);
   const { host } = new URL(await siteUrl("/"));
 
   return new ImageResponse(
@@ -24,7 +27,12 @@ export async function GET() {
         <div style={{ ...column, flex: 1, width: "100%", justifyContent: "space-between", padding: 60, borderRadius: 48, background: "#fff", color: RED }}>
           <div style={{ display: "flex", fontSize: 48 }}>JSA Run Club</div>
           <img src={shiba} width={220} height={220} style={{ background: RED, borderRadius: 110 }} />
-          <div style={{ display: "block", lineClamp: 3, maxWidth: 840, fontSize: user.name.length > 20 ? 56 : 76, lineHeight: 1.2, textAlign: "center", wordBreak: "break-word" }}>{user.name}</div>
+          <div style={{ display: "block", lineClamp: 3, maxWidth: 840, fontSize: name.length > 20 ? 56 : 76, lineHeight: 1.2, textAlign: "center", wordBreak: "break-word" }}>{name}</div>
+          {handles.length > 0 && (
+            <div style={column}>
+              {handles.map((handle) => <div key={handle} style={{ display: "block", lineClamp: 1, maxWidth: 840, fontSize: 34, wordBreak: "break-all" }}>{handle}</div>)}
+            </div>
+          )}
           <div style={column}>
             <div style={{ display: "flex", fontSize: 130, lineHeight: 1.1 }}>{`${totalMiles(stamps).toFixed(1)} mi`}</div>
             <div style={{ display: "flex", fontSize: 40 }}>{`${stamps.length} ${stamps.length === 1 ? "run" : "runs"}`}</div>

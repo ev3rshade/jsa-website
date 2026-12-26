@@ -32,6 +32,8 @@ input, select { font: inherit; min-height: 44px; padding: 0 0.5rem; border: 2px 
 
 .card { background: var(--fg); color: var(--bg); border-radius: 16px; padding: 1.25rem; }
 .card .who { display: flex; gap: 1rem; align-items: center; }
+/* Swaps the two colors, for forms that sit on a white card. */
+.on-white { --fg: var(--red); --bg: var(--white); }
 .events { list-style: none; padding: 0; }
 .events time { font-weight: 700; }
 .avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; overflow: hidden; flex: none; }
@@ -75,6 +77,8 @@ body:has(.modal[open]) { overflow: hidden; }
 .stamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 0.75rem; list-style: none; padding: 0; }
 .stamp { aspect-ratio: 1; border: 3px dashed var(--fg); border-radius: 50%; display: grid; place-items: center; text-align: center; font-size: 0.7rem; padding: 0.5rem; }
 .stamp img { width: 40px; filter: none; }
+.check { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; }
+.check input { min-height: 0; width: 1.25rem; height: 1.25rem; accent-color: var(--fg); }
 
 .toggle { display: flex; border: 2px solid var(--fg); border-radius: 999px; overflow: hidden; }
 .toggle button { flex: 1; min-height: 44px; border: 0; background: var(--bg); color: var(--fg); font: inherit; font-weight: 700; }

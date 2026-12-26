@@ -13,6 +13,11 @@ create table "users" (
   "role" text not null default 'member' check ("role" in ('member', 'officer')),
   "status" text not null default 'active' check ("status" in ('active', 'alumni')),
   "duesPaidSemester" text,
+  "displayName" text,
+  "strava" text,
+  "stravaPublic" boolean not null default false,
+  "instagram" text,
+  "instagramPublic" boolean not null default false,
   "checkinToken" text not null unique default replace(gen_random_uuid()::text, '-', '')
 );
 
