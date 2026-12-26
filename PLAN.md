@@ -24,7 +24,7 @@ Every page has a top bar with the club name and a Log in button, or a profile pi
 | Member card | yes | Digital ID: name, status, stamp collection, club mileage, check-in QR (details below) |
 | Stretches | no | Rebuilt SAM routines as mobile web pages (details below) |
 | Invitation card | no | Big QR pointing to `/join` (the sign-up page) with Share and Copy link buttons, for officers to show at runs and tabling |
-| Join | no | Steps to register, and the form to create an account (name, email, password) |
+| Join | no | Steps to register, and the form to create an account (first name, last name, email, password) |
 | Welcome | yes | Shown after registering: Instagram group chat, Strava club, and a button to the member card |
 | Log in | no | Log in with email and password, with a link to Join |
 | About JSA | no | Who we are, officers, socials |
