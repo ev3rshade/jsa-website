@@ -18,6 +18,8 @@ create table "users" (
   "stravaPublic" boolean not null default false,
   "instagram" text,
   "instagramPublic" boolean not null default false,
+  -- Run ids of the stamps shown on the card, null where a slot is empty.
+  "stampSlots" integer[] not null default '{null,null,null}',
   "checkinToken" text not null unique default replace(gen_random_uuid()::text, '-', '')
 );
 

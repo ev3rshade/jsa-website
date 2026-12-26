@@ -1,11 +1,11 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { addEvent, deleteEvent, finishRun, getTodaysActivity, getTodaysRun, getUser, getUserByToken, listUpcomingEvents, setRunDistance, signWaiver, stamp, startRun, today, updateProfile, updateUser } from "@/lib/store";
+import { addEvent, deleteEvent, finishRun, getTodaysActivity, getTodaysRun, getUser, getUserByToken, listUpcomingEvents, setRunDistance, setStampSlots, signWaiver, stamp, stampsFor, startRun, today, updateProfile, updateUser } from "@/lib/store";
 import { createResetToken } from "@/lib/auth";
 import { currentUser, requireOfficer, requireUser } from "@/lib/session";
 import { qrDataUrl, siteUrl } from "@/lib/site";
-import { parseProfile } from "@/lib/profile";
+import { parseProfile, placeStamp } from "@/lib/profile";
 import { sameName } from "@/lib/waiver-text";
 
 // Actions can be called directly without loading a page, so each one checks who is asking itself.
@@ -36,6 +36,15 @@ export async function updateProfileAction(input) {
   await updateProfile(user.id, profile);
   revalidatePath("/card");
   return {};
+}
+
+// runId is null to empty the slot.
+export async function setStampSlotAction({ slot, runId }) {
+  const user = await requireUser();
+  if (![0, 1, 2].includes(slot)) throw new Error(`Bad slot: ${slot}`);
+  if (runId !== null && !(await stampsFor(user.id)).some(({ id }) => id === runId)) throw new Error(`Not their stamp: ${runId}`);
+  await setStampSlots(user.id, placeStamp(user.stampSlots, slot, runId));
+  revalidatePath("/card");
 }
 
 export async function lookupMember(token) {

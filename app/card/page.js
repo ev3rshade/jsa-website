@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { getTodaysActivity, hasSigned, stampsFor, totalMiles } from "@/lib/store";
 import { requireUser } from "@/lib/session";
-import { cardName, publicHandles } from "@/lib/profile";
+import { cardName, publicHandles, slotRuns } from "@/lib/profile";
 import { qrDataUrl, siteUrl } from "@/lib/site";
 import { CardMenu } from "./card-menu";
 import { EditProfile } from "./edit-profile";
+import { Stamp } from "./stamp";
+import { StampSlots } from "./stamp-slots";
 import { StampsDialog } from "./stamps-dialog";
 
 export default async function Card({ searchParams }) {
@@ -35,7 +37,8 @@ export default async function Card({ searchParams }) {
             <div>{user.duesPaidSemester ? `Dues paid · ${user.duesPaidSemester}` : "Dues not paid"}</div>
             {publicHandles(user).map((handle) => <div key={handle} style={{ overflowWrap: "anywhere" }}>{handle}</div>)}
           </div>
-          <CardMenu />
+          {/* The key drops the menu's saved share picture when the stamps on it change. */}
+          <CardMenu key={user.stampSlots.join()} />
         </div>
         <div><strong className="miles">{totalMiles(stamps).toFixed(1)} mi</strong> club mileage · {stamps.length} runs</div>
         {signed ? (
@@ -48,19 +51,14 @@ export default async function Card({ searchParams }) {
         ) : (
           <p>No run today. Your check-in QR code shows up here on run days, after you sign the waiver.</p>
         )}
+        <StampSlots slots={slotRuns(user, stamps)} stamps={stamps} />
         <StampsDialog>
           {stamps.length === 0 ? (
             <p>No stamps yet. Come to a run and show your QR to an officer.</p>
           ) : (
             <ul className="stamps">
               {stamps.map((run) => (
-                <li key={run.id} className="stamp">
-                  <div>
-                    <img src="/shiba.svg" alt="" style={{ background: "var(--red)", borderRadius: "50%" }} />
-                    <div>{run.title}</div>
-                    <div>{run.date}</div>
-                  </div>
-                </li>
+                <li key={run.id} className="stamp"><Stamp run={run} /></li>
               ))}
             </ul>
           )}

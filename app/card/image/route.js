@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { cardName, publicHandles } from "@/lib/profile";
+import { cardName, publicHandles, slotRuns } from "@/lib/profile";
 import { currentUser } from "@/lib/session";
 import { siteUrl } from "@/lib/site";
 import { stampsFor, totalMiles } from "@/lib/store";
@@ -19,6 +19,8 @@ export async function GET() {
   const stamps = await stampsFor(user.id);
   const name = cardName(user);
   const handles = publicHandles(user);
+  const chosen = slotRuns(user, stamps).filter(Boolean);
+  const shown = chosen.length > 0 ? chosen : stamps.slice(0, 3);
   const { host } = new URL(await siteUrl("/"));
 
   return new ImageResponse(
@@ -37,9 +39,9 @@ export async function GET() {
             <div style={{ display: "flex", fontSize: 130, lineHeight: 1.1 }}>{`${totalMiles(stamps).toFixed(1)} mi`}</div>
             <div style={{ display: "flex", fontSize: 40 }}>{`${stamps.length} ${stamps.length === 1 ? "run" : "runs"}`}</div>
           </div>
-          {stamps.length > 0 && (
+          {shown.length > 0 && (
             <div style={{ display: "flex", gap: 30 }}>
-              {stamps.slice(0, 3).map((run) => (
+              {shown.map((run) => (
                 <div key={run.id} style={{ ...column, justifyContent: "center", width: 240, height: 240, padding: 24, border: `6px dashed ${RED}`, borderRadius: 120, fontSize: 24, textAlign: "center" }}>
                   <img src={shiba} width={70} height={70} style={{ background: RED, borderRadius: 35 }} />
                   <div style={{ display: "block", lineClamp: 2, maxWidth: 180, wordBreak: "break-word" }}>{run.title}</div>
