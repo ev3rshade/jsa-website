@@ -18,6 +18,7 @@ export default async function Join() {
         <ul style={{ margin: 0 }}>
           <li>On the day of each run, you read and sign a Purdue liability waiver on this site. Your check-in QR code shows up on your card after you sign.</li>
           <li>When an officer scans your QR code, we record that you were there, and add the stamp and miles to your card.</li>
+          <li>We keep your signed waivers, and officers can see them.</li>
         </ul>
         <label style={{ marginBottom: "1.5rem" }}><input type="checkbox" required style={{ minHeight: 0 }} /> I understand what checking in to a run means.</label>
       </JoinForm>

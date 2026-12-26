@@ -50,6 +50,7 @@ Every page has a top bar with the club name and a Log in button, or a profile pi
    - Officer-only: anyone else gets nothing.
    - A unique `(member, run)` pair blocks double stamps.
    - Alumni can check in like active members.
+5. "Waivers (PDF)" next to the run on the officer page makes Purdue's waiver (RM29, February 2026, page 2 of `assets/waiver.pdf`), one page per signed waiver, filled in and signed. Purdue requires keeping waivers for 2 years, and a minor's until they turn 18.
 
 ## Stretches
 - Content comes from the 4 PDFs in `stretches/` (SAM Phase 1/2 × Easy/Hard Day by Coach Jay Johnson).

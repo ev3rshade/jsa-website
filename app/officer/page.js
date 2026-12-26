@@ -26,6 +26,7 @@ export default async function Officer({ searchParams }) {
                     <input name="distanceMi" type="number" step="0.1" min="0" max="100" defaultValue={run.distanceMi ?? ""} aria-label={`Miles for ${run.title}`} style={{ width: "5rem" }} required />
                     <button className="button outline">Save</button>
                   </form>
+                  <a href={`/officer/waivers/${run.id}`} target="_blank">Waivers (PDF)</a>
                 </td>
               </tr>
             ))}
